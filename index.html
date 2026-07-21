@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Office Fluent — Master Excel, Word, PowerPoint & Access</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#2b5cad">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Office Fluent">
+<style>
+  :root{
+    --paper:#f7f5ef;
+    --paper-2:#eeebe1;
+    --panel:#ffffff;
+    --ink:#1c1d1f;
+    --ink-dim: rgba(28,29,31,0.64);
+    --ink-dimmer: rgba(28,29,31,0.42);
+    --line: rgba(28,29,31,0.10);
+    --line-strong: rgba(28,29,31,0.18);
+    --blue:#2b5cad;
+    --blue-dim: rgba(43,92,173,0.10);
+    --blue-line: rgba(43,92,173,0.35);
+    --green:#1f7a4d;
+    --green-dim: rgba(31,122,77,0.10);
+    --orange-doc:#b5651d;
+    --orange-doc-dim: rgba(181,101,29,0.10);
+    --purple-doc:#6a3fa0;
+    --purple-doc-dim: rgba(106,63,160,0.10);
+    --gold:#a5790a;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--blue); color:#fff; }
+  h1,h2,h3,h4,.display{ font-family:'Space Grotesk',sans-serif; font-weight:700; letter-spacing:-0.01em; margin:0; }
+  .mono{ font-family:'IBM Plex Mono',monospace; }
+  a{ color:inherit; }
+  button{ font-family:inherit; cursor:pointer; }
+  img{max-width:100%;display:block;}
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+  @media (max-width:640px){ .wrap{ padding:0 18px; } }
+
+  .grid-bg{
+    background-image: radial-gradient(rgba(28,29,31,0.09) 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 90% at 20% 0%, #000 35%, transparent 90%);
+    mask-image: radial-gradient(ellipse 75% 90% at 20% 0%, #000 35%, transparent 90%);
+  }
+
+  /* ===== NAV ===== */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(247,245,239,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line-strong);
+  }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; height:64px; gap:20px; }
+  .logo{ display:flex; align-items:center; gap:10px; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:16px; white-space:nowrap; }
+  .logo .mark{
+    width:22px; height:22px; border-radius:6px;
+    display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:2px;
+    padding:2px; background:var(--panel); border:1px solid var(--line-strong);
+    flex-shrink:0;
+  }
+  .logo .mark span{ border-radius:2px; }
+  .logo .mark span:nth-child(1){ background:var(--green); }
+  .logo .mark span:nth-child(2){ background:var(--blue); }
+  .logo .mark span:nth-child(3){ background:var(--purple-doc); }
+  .logo .mark span:nth-child(4){ background:var(--orange-doc); }
+  .logo .by{ color:var(--ink-dimmer); font-weight:500; font-size:13px; }
+
+  .progress-pill{ display:flex; align-items:center; gap:10px; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-dim); }
+  .progress-track{ width:110px; height:6px; border-radius:4px; background:var(--line-strong); overflow:hidden; }
+  .progress-fill{ height:100%; background:linear-gradient(90deg,var(--blue),var(--green)); width:0%; transition:width .4s ease; }
+  .io-btn{
+    background:none; border:1px solid var(--line-strong); color:var(--ink-dimmer);
+    font-family:'IBM Plex Mono',monospace; font-size:11px; padding:5px 9px; border-radius:6px;
+    white-space:nowrap; transition:border-color .15s, color .15s;
+  }
+  .io-btn:hover{ border-color:var(--blue); color:var(--blue); }
+
+  nav.tabs{ display:flex; gap:4px; overflow-x:auto; }
+  nav.tabs button{
+    background:none; border:none; color:var(--ink-dimmer);
+    font-size:13px; font-weight:500; padding:8px 12px; border-radius:7px;
+    white-space:nowrap; transition:background .15s, color .15s;
+  }
+  nav.tabs button:hover{ color:var(--ink); background:var(--paper-2); }
+  nav.tabs button.active{ color:#fff; background:var(--ink); font-weight:600; }
+  @media (max-width:900px){ .progress-pill{ display:none; } }
+  @media (max-width:1050px) and (min-width:901px){ .io-btn{ display:none; } }
+
+  .view{ display:none; }
+  .view.active{ display:block; }
+
+  /* ===== HERO ===== */
+  .hero{ position:relative; padding:76px 0 60px; overflow:hidden; border-bottom:1px solid var(--line-strong); }
+  .hero::before{
+    content:""; position:absolute; inset:0;
+    background: radial-gradient(ellipse 750px 480px at 8% -15%, rgba(43,92,173,0.10), transparent 62%),
+                radial-gradient(ellipse 650px 450px at 105% 15%, rgba(31,122,77,0.09), transparent 62%);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:""; position:absolute; top:-40px; right:-60px; width:420px; height:420px;
+    background-image: repeating-linear-gradient(90deg, rgba(28,29,31,0.06) 0 1px, transparent 1px 40px),
+                       repeating-linear-gradient(0deg, rgba(28,29,31,0.06) 0 1px, transparent 1px 40px);
+    -webkit-mask-image: radial-gradient(ellipse 220px 220px at 70% 30%, #000 0%, transparent 72%);
+    mask-image: radial-gradient(ellipse 220px 220px at 70% 30%, #000 0%, transparent 72%);
+    pointer-events:none;
+  }
+  .app-badges{ display:flex; gap:10px; flex-wrap:wrap; margin-top:28px; position:relative; z-index:1; }
+  .app-badge{
+    display:inline-flex; align-items:center; gap:8px; padding:7px 14px 7px 7px;
+    background:var(--panel); border:1px solid var(--line-strong); border-radius:100px;
+    box-shadow:0 1px 2px rgba(28,29,31,0.04);
+  }
+  .app-badge .dot{ width:24px; height:24px; border-radius:7px; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:10.5px; font-weight:700; color:#fff; }
+  .app-badge .name{ font-size:13.5px; font-weight:600; color:var(--ink); }
+  .app-badge.excel .dot{ background:var(--green); }
+  .app-badge.word .dot{ background:var(--blue); }
+  .app-badge.powerpoint .dot{ background:var(--orange-doc); }
+  .app-badge.access .dot{ background:var(--purple-doc); }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.06em;
+    color:var(--blue); text-transform:uppercase; border:1px solid var(--blue-line); background:var(--blue-dim);
+    padding:6px 12px; border-radius:100px; margin-bottom:24px; position:relative; z-index:1;
+  }
+  .hero h1{ font-size:clamp(32px,5.2vw,54px); line-height:1.06; max-width:17ch; position:relative; z-index:1; color:var(--ink); }
+  .hero h1 em{ font-style:normal; background:linear-gradient(90deg,var(--blue),var(--green)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero-sub{ margin-top:20px; font-size:17px; line-height:1.6; color:var(--ink-dim); max-width:58ch; position:relative; z-index:1; }
+  .hero-cta{ margin-top:32px; display:flex; gap:12px; flex-wrap:wrap; position:relative; z-index:1; }
+  .btn{ display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:9px; font-size:14px; font-weight:600; border:1px solid var(--line-strong); background:var(--panel); color:var(--ink); transition:border-color .15s, transform .15s; }
+  .btn:hover{ border-color:var(--blue); transform:translateY(-1px); }
+  .btn.primary{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  .btn.primary:hover{ background:#000; }
+
+  .home-stats{ margin-top:40px; display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line-strong); border:1px solid var(--line-strong); border-radius:10px; overflow:hidden; position:relative; z-index:1; }
+  .hstat{ background:var(--panel); padding:16px 18px; }
+  .hstat .num{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:22px; }
+  .hstat .lbl{ font-size:11px; color:var(--ink-dimmer); margin-top:3px; font-family:'IBM Plex Mono',monospace; }
+  .chip-row{ display:flex; gap:6px; margin-top:8px; }
+  .chip-mini{
+    width:24px; height:24px; border-radius:6px; display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:10px; color:#fff; flex-shrink:0;
+  }
+  @media (max-width:700px){ .home-stats{ grid-template-columns:repeat(2,1fr); } }
+
+  section{ padding:60px 0; border-bottom:1px solid var(--line-strong); }
+  .sec-head{ margin-bottom:34px; max-width:640px; }
+  .sec-tag{ font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--orange-doc); margin-bottom:12px; display:block; }
+  .sec-head h2{ font-size:clamp(24px,3vw,32px); line-height:1.1; color:var(--ink); }
+  .sec-head p{ margin-top:12px; color:var(--ink-dim); font-size:15.5px; line-height:1.6; }
+
+  /* ===== APP TRACK CARDS ===== */
+  .app-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  @media (max-width:900px){ .app-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:520px){ .app-grid{ grid-template-columns:1fr; } }
+  .app-card{
+    background:var(--panel); border:1px solid var(--line-strong); border-top:4px solid var(--blue); border-radius:11px;
+    padding:22px; cursor:pointer; transition:border-color .15s, transform .15s, box-shadow .15s; position:relative;
+    box-shadow:0 1px 2px rgba(28,29,31,0.04);
+  }
+  .app-card:hover{ transform:translateY(-2px); box-shadow:0 8px 20px rgba(28,29,31,0.08); }
+  .app-card .app-icon{
+    width:38px; height:38px; border-radius:8px; display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px; color:#fff; margin-bottom:14px;
+  }
+  .app-card .app-tag{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-dimmer); text-transform:uppercase; }
+  .app-card h3{ font-size:16.5px; margin:6px 0 8px; color:var(--ink); }
+  .app-card p{ font-size:13px; color:var(--ink-dim); line-height:1.5; margin:0 0 14px; }
+  .app-card .wk-progress{ display:flex; align-items:center; gap:8px; }
+  .app-card .wk-progress .track{ flex:1; height:5px; border-radius:3px; background:var(--line-strong); overflow:hidden; }
+  .app-card .wk-progress .fill{ height:100%; }
+  .app-card .wk-progress .txt{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-dimmer); white-space:nowrap; }
+  .app-card .check{ position:absolute; top:18px; right:18px; width:20px; height:20px; border-radius:50%; color:#fff; display:none; align-items:center; justify-content:center; font-size:12px; font-weight:700; }
+  .app-card.complete .check{ display:flex; }
+
+  /* per-app color theming */
+  .app-card.excel{ border-top-color:var(--green); }
+  .app-card.excel .app-icon{ background:var(--green); }
+  .app-card.excel .check{ background:var(--green); }
+  .app-card.word{ border-top-color:var(--blue); }
+  .app-card.word .app-icon{ background:var(--blue); }
+  .app-card.word .check{ background:var(--blue); }
+  .app-card.powerpoint{ border-top-color:var(--orange-doc); }
+  .app-card.powerpoint .app-icon{ background:var(--orange-doc); }
+  .app-card.powerpoint .check{ background:var(--orange-doc); }
+  .app-card.access{ border-top-color:var(--purple-doc); }
+  .app-card.access .app-icon{ background:var(--purple-doc); }
+  .app-card.access .check{ background:var(--purple-doc); }
+
+  /* ===== APP DETAIL VIEW ===== */
+  .app-header{ padding:36px 0 28px; border-bottom:1px solid var(--line-strong); }
+  .back-link{ display:inline-flex; align-items:center; gap:6px; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-dimmer); margin-bottom:18px; background:none; border:none; padding:0; }
+  .back-link:hover{ color:var(--blue); }
+  .app-header .app-tag2{ font-family:'IBM Plex Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.06em; }
+  .app-header h2{ font-size:clamp(26px,4vw,36px); margin-top:10px; color:var(--ink); }
+  .app-header .app-meta{ margin-top:14px; display:flex; gap:20px; flex-wrap:wrap; }
+  .app-meta-item{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-dimmer); }
+  .app-meta-item b{ color:var(--ink); }
+
+  .module-list{ padding:36px 0; }
+  .module{ background:var(--panel); border:1px solid var(--line-strong); border-radius:12px; margin-bottom:14px; overflow:hidden; box-shadow:0 1px 2px rgba(28,29,31,0.03); }
+  .module-head{ display:flex; align-items:flex-start; gap:16px; padding:20px 22px; cursor:pointer; }
+  .module-check{
+    flex-shrink:0; width:26px; height:26px; border-radius:7px; border:2px solid var(--line-strong);
+    display:flex; align-items:center; justify-content:center; margin-top:2px; transition:all .15s; background:var(--paper-2); color:#fff; font-weight:700;
+  }
+  .module-head-text{ flex:1; }
+  .module-head-text h3{ font-size:16.5px; color:var(--ink); }
+  .module-head-text .module-sub{ font-size:13px; color:var(--ink-dimmer); margin-top:4px; font-family:'IBM Plex Mono',monospace; }
+  .module-toggle{ color:var(--ink-dimmer); font-size:13px; margin-top:4px; flex-shrink:0; }
+  .module-body{ display:none; padding:0 22px 24px 64px; }
+  .module-body.open{ display:block; }
+  .module-body h4{ font-size:11.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--gold); font-family:'IBM Plex Mono',monospace; margin:18px 0 9px; }
+  .module-body h4:first-child{ margin-top:0; }
+  .module-body p{ font-size:14.5px; line-height:1.7; color:var(--ink-dim); margin:0 0 10px; }
+  .module-body ul{ margin:0; padding-left:20px; }
+  .module-body li{ font-size:14.5px; line-height:1.7; color:var(--ink-dim); margin-bottom:6px; }
+
+  .resource-list{ display:flex; flex-direction:column; gap:8px; }
+  .resource{
+    display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:8px; background:var(--paper-2);
+    border:1px solid var(--line); text-decoration:none; transition:border-color .15s;
+  }
+  .resource:hover{ border-color:var(--blue); }
+  .resource .r-icon{ font-family:'IBM Plex Mono',monospace; font-size:10px; padding:3px 7px; border-radius:5px; background:var(--blue-dim); color:var(--blue); text-transform:uppercase; flex-shrink:0; }
+  .resource .r-icon.doc{ background:var(--orange-doc-dim); color:var(--orange-doc); }
+  .resource .r-icon.vid{ background:rgba(181,60,60,0.09); color:#b53c3c; }
+  .resource .r-icon.path{ background:var(--green-dim); color:var(--green); }
+  .resource .r-text{ flex:1; }
+  .resource .r-title{ font-size:13.5px; font-weight:500; color:var(--ink); }
+  .resource .r-source{ font-size:11.5px; color:var(--ink-dimmer); font-family:'IBM Plex Mono',monospace; margin-top:2px; }
+  .resource .r-arrow{ color:var(--ink-dimmer); font-size:13px; flex-shrink:0; }
+
+  .task-box{ margin-top:10px; padding:16px 18px; border-radius:9px; background:var(--blue-dim); border:1px solid var(--blue-line); }
+  .task-box .task-label{ font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:var(--blue); margin-bottom:8px; }
+  .task-box p{ color:var(--ink); }
+
+  .notes-area{ margin-top:20px; }
+  .notes-area textarea{
+    width:100%; min-height:90px; background:var(--paper-2); border:1px solid var(--line-strong); border-radius:8px;
+    color:var(--ink); font-family:'Inter',sans-serif; font-size:14px; padding:12px 14px; resize:vertical;
+  }
+  .notes-area textarea:focus{ outline:none; border-color:var(--blue); }
+  .notes-area .notes-label{ font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-dimmer); margin-bottom:8px; display:flex; justify-content:space-between; }
+  .save-indicator{ color:var(--green); opacity:0; transition:opacity .3s; }
+  .save-indicator.show{ opacity:1; }
+
+  .module-body-actions{ margin-top:18px; display:flex; gap:10px; }
+  .small-btn{ font-family:'IBM Plex Mono',monospace; font-size:12px; padding:8px 14px; border-radius:7px; border:1px solid var(--line-strong); background:var(--paper-2); color:var(--ink-dim); }
+  .small-btn:hover{ border-color:var(--blue); color:var(--blue); }
+
+  .diagram-box{
+    margin:8px 0 18px; padding:18px; border-radius:10px; background:var(--paper-2); border:1px solid var(--line-strong);
+    overflow-x:auto;
+  }
+  .diagram-box svg{ display:block; margin:0 auto; max-width:100%; height:auto; }
+  .diagram-caption{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-dimmer); text-align:center; margin-top:10px; letter-spacing:0.02em; }
+
+  /* ===== CHEAT SHEET (shortcuts) ===== */
+  .shortcut-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  @media (max-width:700px){ .shortcut-grid{ grid-template-columns:1fr; } }
+  .shortcut-card{ background:var(--panel); border:1px solid var(--line-strong); border-radius:10px; padding:18px 20px; }
+  .shortcut-card h4{ font-size:13px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-dimmer); font-family:'IBM Plex Mono',monospace; margin-bottom:12px; }
+  .shortcut-row{ display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .shortcut-row:last-child{ border-bottom:none; }
+  .shortcut-row .keys{ font-family:'IBM Plex Mono',monospace; font-size:12.5px; background:var(--paper-2); padding:2px 8px; border-radius:5px; border:1px solid var(--line-strong); }
+
+  footer{ padding:44px 0; }
+  footer .foot-inner{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+  footer p{ color:var(--ink-dimmer); font-size:12.5px; font-family:'IBM Plex Mono',monospace; margin:0; }
+
+  .toast{
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--ink); border:1px solid var(--ink); color:#fff;
+    padding:12px 20px; border-radius:9px; font-size:13.5px; font-family:'IBM Plex Mono',monospace;
+    opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; z-index:200;
+    box-shadow:0 8px 24px rgba(0,0,0,0.2);
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+  .toast.error{ background:#8a2f2f; border-color:#8a2f2f; }
+
+  .reveal{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  .reveal-stagger > *{ opacity:0; transform:translateY(16px); transition:opacity .5s ease, transform .5s ease; }
+  .reveal-stagger.in > *{ opacity:1; transform:translateY(0); }
+  .reveal-stagger.in > *:nth-child(1){ transition-delay:.03s; }
+  .reveal-stagger.in > *:nth-child(2){ transition-delay:.08s; }
+  .reveal-stagger.in > *:nth-child(3){ transition-delay:.13s; }
+  .reveal-stagger.in > *:nth-child(4){ transition-delay:.18s; }
+  .reveal-stagger.in > *:nth-child(5){ transition-delay:.23s; }
+  .reveal-stagger.in > *:nth-child(6){ transition-delay:.28s; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .reveal, .reveal-stagger > *{ opacity:1; transform:none; transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute;">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b5cad"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f7a4d"/></marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b5651d"/></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a3fa0"/></marker>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c1d1f"/></marker>
+    <filter id="soft-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#1c1d1f" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap nav-inner">
+    <div class="logo"><span class="mark"><span></span><span></span><span></span><span></span></span> OFFICE FLUENT <span class="by">/ DaltonPcs</span></div>
+    <nav class="tabs" id="tabs">
+      <button data-view="home" class="active">Home</button>
+      <button data-view="app-list">Courses</button>
+      <button data-view="shortcuts">Shortcut Sheet</button>
+    </nav>
+    <div class="progress-pill">
+      <span id="progress-text">0 / 0 lessons</span>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <button class="io-btn" onclick="exportProgress()" title="Download a backup file">⭳ Backup</button>
+      <button class="io-btn" onclick="triggerImport()" title="Restore from a backup file">⭱ Restore</button>
+      <input type="file" id="import-file" accept="application/json" style="display:none;" onchange="importProgress(event)">
+    </div>
+  </div>
+</header>
+
+<!-- ============ HOME VIEW ============ -->
+<div class="view active" id="view-home">
+  <section class="hero">
+    <div class="wrap reveal">
+      <span class="eyebrow"><span style="width:6px;height:6px;border-radius:50%;background:var(--blue);display:inline-block;"></span> Excel · Word · PowerPoint · Access</span>
+      <h1>Go from <em>never opened it</em> to power user, one app at a time.</h1>
+      <p class="hero-sub">A complete self-paced course for the four Microsoft apps that run most jobs and businesses — real lessons, official Microsoft resources, hands-on tasks, and a shortcut sheet you'll actually use.</p>
+      <div class="app-badges">
+        <div class="app-badge excel"><span class="dot">Ex</span><span class="name">Excel</span></div>
+        <div class="app-badge word"><span class="dot">W</span><span class="name">Word</span></div>
+        <div class="app-badge powerpoint"><span class="dot">P</span><span class="name">PowerPoint</span></div>
+        <div class="app-badge access"><span class="dot">Ac</span><span class="name">Access</span></div>
+      </div>
+      <div class="hero-cta">
+        <button class="btn primary" onclick="goToView('app-list')">Start learning →</button>
+        <button class="btn" onclick="goToView('shortcuts')">See the shortcut sheet</button>
+      </div>
+      <div class="home-stats">
+        <div class="hstat"><div class="num">4</div><div class="lbl">APP TRACKS</div></div>
+        <div class="hstat"><div class="num">16</div><div class="lbl">MODULES TOTAL</div></div>
+        <div class="hstat"><div class="num">Self-paced</div><div class="lbl">NO DEADLINES</div></div>
+        <div class="hstat"><div class="num">Beginner→Pro</div><div class="lbl">SKILL RANGE</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap reveal">
+      <div class="sec-head">
+        <span class="sec-tag">// How this works</span>
+        <h2>Pick an app, work through its modules</h2>
+        <p>Each app is its own self-contained track — start wherever you need it most. Every module has a plain-language explanation, official Microsoft resources, and a practice task. Progress and notes save automatically in this browser.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-bottom:none;">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">// The four tracks</span>
+        <h2>Jump into any app</h2>
+      </div>
+      <div class="app-grid reveal-stagger" id="home-app-grid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ APP LIST VIEW ============ -->
+<div class="view" id="view-app-list">
+  <div class="app-header">
+    <div class="wrap">
+      <h2>All Courses</h2>
+      <p style="margin-top:10px;color:var(--ink-dim);font-size:15px;max-width:60ch;">Four independent tracks. Click into any one to see its modules.</p>
+    </div>
+  </div>
+  <section style="border-bottom:none;">
+    <div class="wrap">
+      <div class="app-grid" id="app-list-grid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ APP DETAIL VIEW ============ -->
+<div class="view" id="view-app-detail">
+  <div class="app-header">
+    <div class="wrap">
+      <button class="back-link" onclick="goToView('app-list')">← Back to all courses</button>
+      <span class="app-tag2" id="ad-tag"></span>
+      <h2 id="ad-title"></h2>
+      <div class="app-meta">
+        <div class="app-meta-item">LEVEL RANGE: <b id="ad-level"></b></div>
+        <div class="app-meta-item">✓ <b id="ad-module-count"></b></div>
+      </div>
+    </div>
+  </div>
+  <div class="module-list">
+    <div class="wrap" id="ad-modules"></div>
+  </div>
+</div>
+
+<!-- ============ SHORTCUTS VIEW ============ -->
+<div class="view" id="view-shortcuts">
+  <section style="padding-top:56px; border-bottom:none;">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">// Reference</span>
+        <h2>Keyboard shortcut sheet</h2>
+        <p>The shortcuts worth memorizing first — these alone will noticeably speed up your daily work.</p>
+      </div>
+      <div class="shortcut-grid reveal-stagger" id="shortcut-grid"></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap foot-inner">
+    <p>OFFICE FLUENT — A COURSE BY DALTONPCS</p>
+    <p>EXCEL · WORD · POWERPOINT · ACCESS</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   COURSE DATA
+   ============================================================ */
+const COURSE = [
+  {
+    id: "excel",
+    app: "excel",
+    color: "green",
+    tag: "Spreadsheets & Data",
+    title: "Excel",
+    level: "Beginner → Power User",
+    blurb: "Formulas, tables, PivotTables, charts, and the functions that run real jobs.",
+    modules: [
+      {
+        id: "ex-m1",
+        title: "Interface, cells & basic formulas",
+        sub: "Your first spreadsheet",
+        explain: `A spreadsheet is a grid of cells, each identified by a column letter and row number (like B4). Formulas always start with an equals sign and can reference other cells instead of typed numbers — this is what makes Excel powerful: change one number, and everything that references it updates automatically. Understanding cell references (A1) versus ranges (A1:A10) is the single most important concept before anything else clicks.`,
+        points: [
+          "Start every formula with = — Excel then knows to calculate rather than treat it as text.",
+          "Learn relative vs. absolute references: A1 shifts when copied to other cells, but $A$1 stays locked — critical once you copy formulas across a sheet.",
+          "The AutoSum button (Σ) and dragging the fill handle (small square at a cell's corner) are the two fastest ways to extend formulas across a range."
+        ],
+        resources: [
+          { title: "Excel for Windows training", source: "Microsoft Learn — official learning path", url: "https://support.microsoft.com/en-us/excel/", type: "path" },
+          { title: "Create a formula that refers to values in other cells", source: "Microsoft Support hub — search this title", url: "https://support.microsoft.com/en-us/excel/", type: "doc" }
+        ],
+        task: "Build a simple budget: list 5 expenses in column A with amounts in column B, then use a SUM formula in B7 to total them.",
+        steps: [
+          "Click cell A1 and type your first expense name, then press Enter to move down.",
+          "Fill A1 through A5 with 5 expense names, and B1 through B5 with their amounts.",
+          "Click cell B7 and type =SUM(B1:B5), then press Enter.",
+          "Confirm B7 shows the correct total by adding the numbers yourself once.",
+          "Change one amount in column B and watch B7 update automatically."
+        ],
+        diagram: `<svg viewBox="0 0 620 150" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="42" width="70" height="56" rx="10" fill="#ffffff" stroke="#1f7a4d" stroke-width="2" filter="url(#soft-shadow)"/><text x="65.0" y="70.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="12.5" font-weight="600" fill="#1c1d1f">=</text>
+          <rect x="130" y="42" width="110" height="56" rx="10" fill="#ffffff" stroke="#1f7a4d" stroke-width="2" filter="url(#soft-shadow)"/><text x="185.0" y="70.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="12.5" font-weight="600" fill="#1c1d1f">SUM</text>
+          <rect x="270" y="42" width="200" height="56" rx="10" fill="#ffffff" stroke="#1f7a4d" stroke-width="2" filter="url(#soft-shadow)"/><text x="370.0" y="70.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="12.5" font-weight="600" fill="#1c1d1f">(A1:A5)</text>
+          <line x1="65" y1="98" x2="65" y2="112" stroke="#1c1d1f" stroke-opacity="0.25" stroke-width="1.5"/>
+          <text x="65" y="128" text-anchor="middle" font-family="Inter" font-size="10.5" fill="#1c1d1f" fill-opacity="0.6" font-weight="400">starts a formula</text>
+          <line x1="185" y1="98" x2="185" y2="112" stroke="#1c1d1f" stroke-opacity="0.25" stroke-width="1.5"/>
+          <text x="185" y="128" text-anchor="middle" font-family="Inter" font-size="10.5" fill="#1c1d1f" fill-opacity="0.6" font-weight="400">function name</text>
+          <line x1="370" y1="98" x2="370" y2="112" stroke="#1c1d1f" stroke-opacity="0.25" stroke-width="1.5"/>
+          <text x="370" y="128" text-anchor="middle" font-family="Inter" font-size="10.5" fill="#1c1d1f" fill-opacity="0.6" font-weight="400">range argument</text>
+        </svg>`,
+        diagramCaption: "Every formula breaks into: the equals sign, a function name, and its argument(s).",
+      },
+      {
+        id: "ex-m2",
+        title: "Core functions: SUM, IF, VLOOKUP/XLOOKUP",
+        sub: "The functions used in almost every job",
+        explain: `Functions are pre-built formulas for common tasks. SUM adds a range. IF returns one value if a condition is true and another if false — the foundation of conditional logic in spreadsheets. XLOOKUP (the modern replacement for VLOOKUP) searches for a value in one column and returns a matching value from another — this is the single most requested Excel skill in job postings, used to pull matching data between two lists or tables.`,
+        points: [
+          "IF syntax: =IF(condition, value_if_true, value_if_false) — e.g. =IF(B2>100,\"Over budget\",\"OK\").",
+          "XLOOKUP syntax: =XLOOKUP(what you're searching for, where to search, what to return) — far more forgiving than old VLOOKUP, which required counting columns manually.",
+          "Combine functions: nesting an IF inside a SUM (via SUMIF) lets you total only rows matching a condition, e.g. total sales only for one region."
+        ],
+        resources: [
+          { title: "XLOOKUP function", source: "Microsoft Support hub — search this title", url: "https://support.microsoft.com/en-us/excel/", type: "doc" },
+          { title: "IF function", source: "Microsoft Support hub — search this title", url: "https://support.microsoft.com/en-us/excel/", type: "doc" }
+        ],
+        task: "Build a two-sheet workbook: a product list with prices on one sheet, an order list on another, and use XLOOKUP to pull prices into the order sheet automatically.",
+        steps: [
+          "On Sheet1, list product names in column A and prices in column B.",
+          "Rename Sheet1 to \"Products\" and Sheet2 to \"Orders\" (double-click the sheet tabs).",
+          "On the Orders sheet, list a few product names in column A.",
+          "In column B, type =XLOOKUP(A1,Products!A:A,Products!B:B) and press Enter.",
+          "Copy that formula down for each order row and confirm prices pull in correctly."
+        ],
+        diagram: `<svg viewBox="0 0 660 150" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="47" width="150" height="56" rx="10" fill="#ffffff" stroke="#1f7a4d" stroke-width="2" filter="url(#soft-shadow)"/><text x="95.0" y="75.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11.5" font-weight="600" fill="#1c1d1f">lookup value</text>
+          <line x1="170" y1="75" x2="205" y2="75" stroke="#1f7a4d" stroke-width="2" marker-end="url(#arrow-green)"/>
+          <rect x="210" y="47" width="150" height="56" rx="10" fill="#ffffff" stroke="#1f7a4d" stroke-width="2" filter="url(#soft-shadow)"/><text x="285.0" y="75.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11.5" font-weight="600" fill="#1c1d1f">search array</text>
+          <line x1="360" y1="75" x2="395" y2="75" stroke="#1f7a4d" stroke-width="2" marker-end="url(#arrow-green)"/>
+          <rect x="400" y="47" width="150" height="56" rx="10" fill="#ffffff" stroke="#1f7a4d" stroke-width="2" filter="url(#soft-shadow)"/><text x="475.0" y="75.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11.5" font-weight="600" fill="#1c1d1f">return array</text>
+          <line x1="550" y1="75" x2="585" y2="75" stroke="#1f7a4d" stroke-width="2" marker-end="url(#arrow-green)"/>
+          <rect x="585" y="47" width="60" height="56" rx="10" fill="#1f7a4d" stroke="#1f7a4d" stroke-width="2" filter="url(#soft-shadow)"/><text x="615.0" y="75.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="10.5" font-weight="600" fill="#ffffff">result</text>
+        </svg>`,
+        diagramCaption: "XLOOKUP: find the value, search one column, return the matching value from another.",
+        diagram2: `<svg viewBox="0 0 500 190" xmlns="http://www.w3.org/2000/svg">
+          <rect x="180" y="15" width="140" height="50" rx="10" fill="#ffffff" stroke="#1c1d1f" stroke-width="2" filter="url(#soft-shadow)"/><text x="250.0" y="40.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11.5" font-weight="600" fill="#1c1d1f">condition?</text>
+          <line x1="220" y1="65" x2="120" y2="110" stroke="#1f7a4d" stroke-width="2" marker-end="url(#arrow-green)"/>
+          <text x="140" y="92" text-anchor="middle" font-family="Inter" font-size="10.5" fill="#1f7a4d" fill-opacity="1" font-weight="600">TRUE</text>
+          <line x1="280" y1="65" x2="380" y2="110" stroke="#b5651d" stroke-width="2" marker-end="url(#arrow-orange)"/>
+          <text x="360" y="92" text-anchor="middle" font-family="Inter" font-size="10.5" fill="#b5651d" fill-opacity="1" font-weight="600">FALSE</text>
+          <rect x="30" y="115" width="180" height="50" rx="10" fill="#ffffff" stroke="#1f7a4d" stroke-width="2" filter="url(#soft-shadow)"/><text x="120.0" y="140.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#1c1d1f">value_if_true</text>
+          <rect x="310" y="115" width="180" height="50" rx="10" fill="#ffffff" stroke="#b5651d" stroke-width="2" filter="url(#soft-shadow)"/><text x="400.0" y="140.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#1c1d1f">value_if_false</text>
+        </svg>`,
+        diagram2Caption: "IF branches into exactly one of two outcomes based on the condition.",
+      },
+      {
+        id: "ex-m3",
+        title: "Tables, sorting & filtering",
+        sub: "Turning raw data into something usable",
+        explain: `Converting a plain range into an Excel Table (Insert > Table) unlocks automatic formatting, easy sorting/filtering, and formulas that auto-extend to new rows as you add data — a huge time-saver over manually managing a range. Filtering lets you temporarily show only rows matching criteria without deleting anything; sorting reorders rows permanently.`,
+        points: [
+          "Use Ctrl+T (Cmd+T on Mac) to instantly convert a data range into a formatted Table.",
+          "Filters (the dropdown arrows in header row) can combine multiple criteria across columns at once.",
+          "Tables auto-name their columns — formulas referencing a Table read like =SUM(Sales[Amount]) instead of cryptic cell ranges, which is easier to audit later."
+        ],
+        resources: [
+          { title: "Create and format tables", source: "Microsoft Support hub — search this title", url: "https://support.microsoft.com/en-us/excel/", type: "doc" },
+          { title: "Filter data in a range or table", source: "Microsoft Support hub — search this title", url: "https://support.microsoft.com/en-us/excel/", type: "doc" }
+        ],
+        task: "Take any list of 15+ rows of data, convert it to a Table, then filter and sort it to answer a specific question (e.g. 'show only entries from this month, sorted by amount').",
+        steps: [
+          "Select your full data range including headers.",
+          "Press Ctrl+T (Cmd+T on Mac) and confirm \"My table has headers\" is checked.",
+          "Click the dropdown arrow on the column you want to filter by.",
+          "Uncheck values you don't want, or use Number/Date filters for a range.",
+          "Click the dropdown on another column and choose Sort Ascending or Descending."
+        ],
+        diagram: `<svg viewBox="0 0 620 175" xmlns="http://www.w3.org/2000/svg">
+          <text x="100" y="25" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#1c1d1f" fill-opacity="0.55" font-weight="600">plain range</text>
+          <rect x="20" y="40" width="160" height="95" rx="6" fill="#ffffff" stroke="#1c1d1f" stroke-width="2" filter="url(#soft-shadow)"/>
+          <text x="100" y="92" text-anchor="middle" font-family="Inter" font-size="10.5" fill="#1c1d1f" fill-opacity="0.45" font-weight="400">unsorted data</text>
+          <line x1="190" y1="87" x2="240" y2="87" stroke="#1f7a4d" stroke-width="2" marker-end="url(#arrow-green)"/>
+          <text x="215" y="72" text-anchor="middle" font-family="Inter" font-size="10" fill="#1f7a4d" fill-opacity="1" font-weight="600">Ctrl+T</text>
+          <rect x="245" y="40" width="165" height="95" rx="6" fill="#1f7a4d" fill-opacity="0.04" stroke="#1f7a4d" stroke-width="2" filter="url(#soft-shadow)"/>
+          <text x="327" y="25" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#1c1d1f" fill-opacity="0.55" font-weight="600">Table</text>
+          <text x="327" y="92" text-anchor="middle" font-family="Inter" font-size="10.5" fill="#1c1d1f" fill-opacity="0.45" font-weight="400">sortable, filterable</text>
+          <line x1="420" y1="87" x2="470" y2="87" stroke="#2b5cad" stroke-width="2" marker-end="url(#arrow-blue)"/>
+          <text x="445" y="72" text-anchor="middle" font-family="Inter" font-size="10" fill="#2b5cad" fill-opacity="1" font-weight="600">filter</text>
+          <rect x="475" y="52" width="130" height="70" rx="6" fill="#ffffff" stroke="#2b5cad" stroke-width="2" stroke-dasharray="4 3" filter="url(#soft-shadow)"/>
+          <text x="540" y="37" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#1c1d1f" fill-opacity="0.55" font-weight="600">matching rows</text>
+          <text x="540" y="92" text-anchor="middle" font-family="Inter" font-size="10.5" fill="#1c1d1f" fill-opacity="0.45" font-weight="400">subset only</text>
+        </svg>`,
+        diagramCaption: "A raw range becomes a Table, which can then be filtered to any subset without deleting data.",
+      },
+      {
+        id: "ex-m4",
+        title: "PivotTables & charts",
+        sub: "Summarizing data and making it visual",
+        explain: `A PivotTable summarizes large datasets by letting you drag fields into rows, columns, and values to instantly see totals, averages, and counts grouped however you want — without writing a single formula. This is the tool that turns raw exported data (sales records, survey responses, transaction logs) into an actual answer to a business question. Charts then turn that summary into something visual for a report or presentation.`,
+        points: [
+          "Insert > PivotTable, then drag fields into the Rows/Columns/Values boxes — experiment freely, PivotTables don't alter your original data.",
+          "Use PivotCharts (built directly from a PivotTable) to keep the chart in sync as you adjust the summary.",
+          "This is the most commonly tested Excel skill in job interviews and the fastest way to look competent with data fast."
+        ],
+        resources: [
+          { title: "Create a PivotTable to analyze worksheet data", source: "Microsoft Support hub — search this title", url: "https://support.microsoft.com/en-us/excel/", type: "doc" },
+          { title: "Excel training", source: "Microsoft Support — official Office Training Center", url: "https://support.microsoft.com/en-us/excel/", type: "path" }
+        ],
+        task: "Find or create a dataset with at least 30 rows (sales, expenses, survey data) and build a PivotTable summarizing it by category, plus one PivotChart.",
+        steps: [
+          "Select your full dataset including headers.",
+          "Go to Insert > PivotTable and choose to place it on a new worksheet.",
+          "Drag your category field (e.g. \"Region\") into the Rows box.",
+          "Drag your number field (e.g. \"Sales\") into the Values box — it should default to Sum.",
+          "Click anywhere in the PivotTable, then Insert > PivotChart to visualize it."
+        ],
+        diagram: `<svg viewBox="0 0 620 175" xmlns="http://www.w3.org/2000/svg">
+          <text x="95" y="25" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#1c1d1f" fill-opacity="0.55" font-weight="600">source data</text>
+          <rect x="20" y="35" width="150" height="100" rx="6" fill="#ffffff" stroke="#1c1d1f" stroke-width="2" filter="url(#soft-shadow)"/>
+          <line x1="50" y1="55" x2="50" y2="115" stroke="#1c1d1f" stroke-opacity="0.1" stroke-width="18"/>
+          <line x1="95" y1="55" x2="95" y2="115" stroke="#1c1d1f" stroke-opacity="0.1" stroke-width="18"/>
+          <line x1="140" y1="55" x2="140" y2="115" stroke="#1c1d1f" stroke-opacity="0.1" stroke-width="18"/>
+          <line x1="175" y1="85" x2="225" y2="85" stroke="#1f7a4d" stroke-width="2" marker-end="url(#arrow-green)"/>
+          <rect x="230" y="35" width="120" height="35" rx="10" fill="#ffffff" stroke="#1f7a4d" stroke-width="2" filter="url(#soft-shadow)"/><text x="290.0" y="52.5" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#1c1d1f">Rows</text>
+          <rect x="230" y="80" width="120" height="35" rx="10" fill="#ffffff" stroke="#1f7a4d" stroke-width="2" filter="url(#soft-shadow)"/><text x="290.0" y="97.5" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#1c1d1f">Columns</text>
+          <rect x="230" y="125" width="120" height="35" rx="10" fill="#ffffff" stroke="#1f7a4d" stroke-width="2" filter="url(#soft-shadow)"/><text x="290.0" y="142.5" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#1c1d1f">Values</text>
+          <line x1="355" y1="90" x2="405" y2="90" stroke="#1f7a4d" stroke-width="2" marker-end="url(#arrow-green)"/>
+          <rect x="410" y="35" width="190" height="100" rx="6" fill="#1f7a4d" fill-opacity="0.05" stroke="#1f7a4d" stroke-width="2" filter="url(#soft-shadow)"/>
+          <text x="505" y="25" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#1c1d1f" fill-opacity="0.55" font-weight="600">summarized PivotTable</text>
+          <line x1="428" y1="62" x2="592" y2="62" stroke="#1f7a4d" stroke-opacity="0.3"/>
+          <line x1="428" y1="87" x2="592" y2="87" stroke="#1f7a4d" stroke-opacity="0.3"/>
+          <line x1="428" y1="112" x2="592" y2="112" stroke="#1f7a4d" stroke-opacity="0.3"/>
+        </svg>`,
+        diagramCaption: "Drag fields into Rows/Columns/Values — the source data is untouched.",
+        diagram2: `<svg viewBox="0 0 500 140" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="35" width="180" height="70" rx="6" fill="#1f7a4d" fill-opacity="0.06" stroke="#1f7a4d" stroke-width="2" filter="url(#soft-shadow)"/>
+          <text x="110" y="70" text-anchor="middle" font-family="IBM Plex Mono" font-size="12.5" fill="#1c1d1f" fill-opacity="1" font-weight="600">PivotTable</text>
+          <line x1="205" y1="70" x2="255" y2="70" stroke="#1f7a4d" stroke-width="2" marker-end="url(#arrow-green)"/>
+          <text x="230" y="55" text-anchor="middle" font-family="Inter" font-size="10" fill="#1f7a4d" fill-opacity="1" font-weight="600">stays linked</text>
+          <rect x="260" y="20" width="220" height="100" rx="6" fill="#ffffff" stroke="#1f7a4d" stroke-width="2" filter="url(#soft-shadow)"/>
+          <polyline points="285,95 320,55 355,75 390,35 430,65" fill="none" stroke="#1f7a4d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <text x="370" y="15" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#1c1d1f" fill-opacity="0.55" font-weight="600">PivotChart</text>
+        </svg>`,
+        diagram2Caption: "A PivotChart stays in sync automatically whenever the PivotTable changes.",
+      }
+    ]
+  },
+  {
+    id: "word",
+    app: "word",
+    color: "blue",
+    tag: "Documents & Writing",
+    title: "Word",
+    level: "Beginner → Power User",
+    blurb: "Formatting, styles, templates, mail merge, and documents that look professionally made.",
+    modules: [
+      {
+        id: "wd-m1",
+        title: "Interface & document formatting basics",
+        sub: "Fonts, spacing, margins, alignment",
+        explain: `Formatting in Word operates at three levels: character formatting (font, size, bold/italic — applied to selected text), paragraph formatting (alignment, line spacing, indentation — applied to whole paragraphs), and page/document formatting (margins, page size, orientation). Most beginner documents look unprofessional not from bad content but from inconsistent formatting — mixing fonts, uneven spacing, manual tabs instead of proper indentation.`,
+        points: [
+          "Set your margins and page setup before you start writing (Layout tab) — reformatting after the fact is more work.",
+          "Use paragraph spacing (space before/after) instead of hitting Enter twice between paragraphs — this keeps spacing consistent and controllable.",
+          "Pick one font family per document — mixing fonts is the fastest way to make a document look unpolished."
+        ],
+        resources: [
+          { title: "Word for Windows training", source: "Microsoft Support — official Office Training Center", url: "https://support.microsoft.com/en-us/word/", type: "path" },
+          { title: "Change spacing between paragraphs", source: "Microsoft Support hub — search this title", url: "https://support.microsoft.com/en-us/word/", type: "doc" }
+        ],
+        task: "Write a one-page document (a letter, short report, anything) and format it cleanly: consistent font, proper margins, and paragraph spacing instead of double Enter presses.",
+        steps: [
+          "Go to Layout > Margins and pick Normal (or a setting appropriate to your document type).",
+          "Select all text (Ctrl/Cmd+A) and pick one font family and size for the whole document.",
+          "Go to Layout > Spacing (or Paragraph settings) and set Space After to around 8–10pt.",
+          "Remove any double Enter presses between paragraphs — spacing now handles that.",
+          "Read through once and fix any leftover inconsistent formatting."
+        ],
+        diagram: `<svg viewBox="0 0 520 230" xmlns="http://www.w3.org/2000/svg">
+          <rect x="15" y="15" width="490" height="200" rx="8" fill="#ffffff" stroke="#2b5cad" stroke-width="2"/>
+          <path d="M 15 23 Q 15 15 23 15 L 497 15 Q 505 15 505 23 L 505 47 L 15 47 Z" fill="#2b5cad"/>
+          <text x="33" y="31.0" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#ffffff">PAGE — margins, size, orientation</text>
+          <rect x="35" y="60" width="450" height="145" rx="8" fill="#ffffff" stroke="#2b5cad" stroke-width="2"/>
+          <rect x="35" y="60" width="450" height="28" fill="#2b5cad" fill-opacity="0.12"/>
+          <text x="53" y="74.0" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#2b5cad">PARAGRAPH — spacing, indent, alignment</text>
+          <rect x="55" y="100" width="410" height="90" rx="8" fill="#ffffff" stroke="#1c1d1f" stroke-width="2"/>
+          <rect x="55" y="100" width="410" height="26" fill="#1c1d1f" fill-opacity="0.12"/>
+          <text x="73" y="113.0" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Mono" font-size="10.5" font-weight="600" fill="#1c1d1f">CHARACTER — font, size, bold / italic</text>
+          <text x="73" y="158" text-anchor="start" font-family="Inter" font-size="11.5" fill="#1c1d1f" fill-opacity="0.75">The actual visible text sits at this innermost level.</text>
+        </svg>`,
+        diagramCaption: "Formatting works in layers: page → paragraph → character. Set the outer layers first.",
+      },
+      {
+        id: "wd-m2",
+        title: "Styles & headings",
+        sub: "The feature that separates amateur docs from professional ones",
+        explain: `Styles are pre-defined, reusable sets of formatting (font, size, color, spacing) that you apply with one click instead of manually formatting every heading the same way. Beyond convenience, using the built-in Heading styles (Heading 1, Heading 2, etc.) is what allows Word to automatically generate a Table of Contents, and it's what makes long documents navigable and consistent.`,
+        points: [
+          "Apply Heading 1 to major sections, Heading 2 to subsections — Word uses this hierarchy to build navigation and a Table of Contents automatically.",
+          "Modify a style once (right-click > Modify) and every instance of that style in the document updates — this is the real time-saver over manual formatting.",
+          "The built-in Normal style controls your default body text — adjusting it once saves reformatting every paragraph individually."
+        ],
+        resources: [
+          { title: "Customize or create new styles", source: "Microsoft Support hub — search this title", url: "https://support.microsoft.com/en-us/word/", type: "doc" },
+          { title: "Insert a table of contents", source: "Microsoft Support hub — search this title", url: "https://support.microsoft.com/en-us/word/", type: "doc" }
+        ],
+        task: "Take a 3+ page document (or write one) using Heading 1/2 styles for structure, then insert an automatic Table of Contents.",
+        steps: [
+          "Select each major section title and apply the Heading 1 style from the Home tab.",
+          "Select subsection titles and apply Heading 2.",
+          "Place your cursor at the very top of the document, before any text.",
+          "Go to References > Table of Contents and pick an automatic style.",
+          "Confirm the generated TOC lists your headings correctly and links to each section."
+        ],
+        diagram: `<svg viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg">
+          <rect x="155" y="15" width="150" height="44" rx="10" fill="#2b5cad" stroke="#2b5cad" stroke-width="2" filter="url(#soft-shadow)"/><text x="230.0" y="37.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="12" font-weight="600" fill="#ffffff">Heading 1</text>
+          <line x1="230" y1="59" x2="120" y2="95" stroke="#2b5cad" stroke-width="2" marker-end="url(#arrow-blue)"/>
+          <line x1="230" y1="59" x2="340" y2="95" stroke="#2b5cad" stroke-width="2" marker-end="url(#arrow-blue)"/>
+          <rect x="50" y="100" width="140" height="40" rx="10" fill="#ffffff" stroke="#2b5cad" stroke-width="2" filter="url(#soft-shadow)"/><text x="120.0" y="120.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#1c1d1f">Heading 2</text>
+          <rect x="270" y="100" width="140" height="40" rx="10" fill="#ffffff" stroke="#2b5cad" stroke-width="2" filter="url(#soft-shadow)"/><text x="340.0" y="120.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#1c1d1f">Heading 2</text>
+          <line x1="120" y1="140" x2="120" y2="160" stroke="#2b5cad" stroke-width="2" marker-end="url(#arrow-blue)"/>
+          <text x="120" y="178" text-anchor="middle" font-family="Inter" font-size="10.5" fill="#1c1d1f" fill-opacity="0.55" font-weight="400">body text</text>
+        </svg>`,
+        diagramCaption: "Heading styles create a hierarchy Word can read — that structure is what powers auto-navigation.",
+        diagram2: `<svg viewBox="0 0 500 110" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="30" width="150" height="50" rx="10" fill="#ffffff" stroke="#2b5cad" stroke-width="2" filter="url(#soft-shadow)"/><text x="85.0" y="55.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#1c1d1f">Heading styles</text>
+          <line x1="165" y1="55" x2="215" y2="55" stroke="#2b5cad" stroke-width="2" marker-end="url(#arrow-blue)"/>
+          <rect x="220" y="30" width="150" height="50" rx="10" fill="#ffffff" stroke="#2b5cad" stroke-width="2" filter="url(#soft-shadow)"/><text x="295.0" y="55.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#1c1d1f">References tab</text>
+          <line x1="375" y1="55" x2="425" y2="55" stroke="#2b5cad" stroke-width="2" marker-end="url(#arrow-blue)"/>
+          <rect x="430" y="30" width="60" height="50" rx="10" fill="#2b5cad" stroke="#2b5cad" stroke-width="2" filter="url(#soft-shadow)"/><text x="460.0" y="55.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#ffffff">TOC</text>
+        </svg>`,
+        diagram2Caption: "An automatic Table of Contents is generated directly from your Heading styles.",
+      },
+      {
+        id: "wd-m3",
+        title: "Tables, images & page layout",
+        sub: "Building structured, visual documents",
+        explain: `Tables in Word organize information into rows and columns — useful for anything from a simple comparison to a resume layout. Text wrapping controls how text flows around an inserted image (square, tight, behind text, etc.) — the default 'in line with text' setting is often not what you want for a polished layout, and changing it is a common beginner sticking point.`,
+        points: [
+          "Insert > Table, then use the Table Design and Layout tabs to adjust borders, shading, and cell merging.",
+          "Right-click an image > Wrap Text to control how text flows around it — 'Square' or 'Tight' are the most commonly useful for reports.",
+          "Section breaks (not just page breaks) let you change layout — like column count or orientation — partway through a document, useful for reports with an appendix."
+        ],
+        resources: [
+          { title: "Insert a table", source: "Microsoft Support hub — search this title", url: "https://support.microsoft.com/en-us/word/", type: "doc" },
+          { title: "Wrap text around pictures in Word", source: "Microsoft Support hub — search this title", url: "https://support.microsoft.com/en-us/word/", type: "doc" }
+        ],
+        task: "Build a one-page flyer or resume that combines at least one table and one image with proper text wrapping.",
+        steps: [
+          "Go to Insert > Table and choose the number of rows/columns you need.",
+          "Fill in the table with your content (e.g. skills and dates for a resume).",
+          "Go to Insert > Pictures and add an image to your document.",
+          "Right-click the image, choose Wrap Text, and pick Square or Tight.",
+          "Drag the image into position and adjust surrounding text as needed."
+        ],
+        diagram: `<svg viewBox="0 0 620 160" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="15" width="130" height="110" rx="6" fill="#ffffff" stroke="#1c1d1f" stroke-width="2" filter="url(#soft-shadow)"/>
+          <text x="75" y="142" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#1c1d1f" fill-opacity="0.55" font-weight="600">In line</text>
+          <rect x="40" y="50" width="60" height="40" fill="#b5651d" fill-opacity="0.65"/>
+          <line x1="25" y1="35" x2="125" y2="35" stroke="#1c1d1f" stroke-opacity="0.18" stroke-width="3"/>
+          <line x1="25" y1="100" x2="125" y2="100" stroke="#1c1d1f" stroke-opacity="0.18" stroke-width="3"/>
+          <line x1="25" y1="112" x2="105" y2="112" stroke="#1c1d1f" stroke-opacity="0.18" stroke-width="3"/>
+          <rect x="165" y="15" width="130" height="110" rx="6" fill="#ffffff" stroke="#1c1d1f" stroke-width="2" filter="url(#soft-shadow)"/>
+          <text x="230" y="142" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#1c1d1f" fill-opacity="0.55" font-weight="600">Square</text>
+          <rect x="210" y="35" width="50" height="40" fill="#b5651d" fill-opacity="0.65"/>
+          <line x1="180" y1="27" x2="280" y2="27" stroke="#1c1d1f" stroke-opacity="0.18" stroke-width="3"/>
+          <line x1="180" y1="82" x2="205" y2="82" stroke="#1c1d1f" stroke-opacity="0.18" stroke-width="3"/>
+          <line x1="265" y1="82" x2="280" y2="82" stroke="#1c1d1f" stroke-opacity="0.18" stroke-width="3"/>
+          <line x1="180" y1="95" x2="280" y2="95" stroke="#1c1d1f" stroke-opacity="0.18" stroke-width="3"/>
+          <rect x="320" y="15" width="130" height="110" rx="6" fill="#ffffff" stroke="#1c1d1f" stroke-width="2" filter="url(#soft-shadow)"/>
+          <text x="385" y="142" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#1c1d1f" fill-opacity="0.55" font-weight="600">Tight</text>
+          <polygon points="370,35 415,40 410,78 373,75" fill="#b5651d" fill-opacity="0.65"/>
+          <line x1="335" y1="27" x2="435" y2="27" stroke="#1c1d1f" stroke-opacity="0.18" stroke-width="3"/>
+          <line x1="335" y1="88" x2="362" y2="88" stroke="#1c1d1f" stroke-opacity="0.18" stroke-width="3"/>
+          <line x1="418" y1="88" x2="435" y2="88" stroke="#1c1d1f" stroke-opacity="0.18" stroke-width="3"/>
+          <rect x="475" y="15" width="130" height="110" rx="6" fill="#ffffff" stroke="#1c1d1f" stroke-width="2" filter="url(#soft-shadow)"/>
+          <text x="540" y="142" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#1c1d1f" fill-opacity="0.55" font-weight="600">Behind text</text>
+          <rect x="510" y="40" width="60" height="40" fill="#b5651d" fill-opacity="0.3"/>
+          <line x1="490" y1="30" x2="590" y2="30" stroke="#1c1d1f" stroke-opacity="0.5" stroke-width="3"/>
+          <line x1="490" y1="50" x2="590" y2="50" stroke="#1c1d1f" stroke-opacity="0.5" stroke-width="3"/>
+          <line x1="490" y1="70" x2="590" y2="70" stroke="#1c1d1f" stroke-opacity="0.5" stroke-width="3"/>
+          <line x1="490" y1="90" x2="590" y2="90" stroke="#1c1d1f" stroke-opacity="0.5" stroke-width="3"/>
+        </svg>`,
+        diagramCaption: "How text flows around an image depends entirely on the wrap style you choose.",
+      },
+      {
+        id: "wd-m4",
+        title: "Templates & mail merge",
+        sub: "Reusable documents and mass personalization",
+        explain: `Templates are pre-built document structures (a resume layout, a letterhead, an invoice) you can reuse rather than rebuilding from scratch. Mail merge takes a template document and a data source (like an Excel list of names and addresses) and generates a personalized copy for every row — the standard way to send bulk personalized letters, labels, or certificates without writing each one manually.`,
+        points: [
+          "File > New gives access to Microsoft's built-in template gallery — a fast starting point instead of building from a blank page.",
+          "Mail merge needs two pieces: a Word document with merge fields, and a data source (usually an Excel sheet) — Mailings tab > Start Mail Merge walks through connecting them.",
+          "Save your own frequently-used documents as a custom Template (.dotx) so you're not rebuilding the same structure repeatedly."
+        ],
+        resources: [
+          { title: "Use mail merge to send bulk email messages", source: "Microsoft Support hub — search this title", url: "https://support.microsoft.com/en-us/word/", type: "doc" },
+          { title: "Word training", source: "Microsoft Support — official Office Training Center", url: "https://support.microsoft.com/en-us/word/", type: "path" }
+        ],
+        task: "Create a simple mail merge: a short letter template plus a 3-row Excel list of names, merged into 3 personalized letters.",
+        steps: [
+          "In Excel, create a simple list with columns like Name and Address, 3 rows of data.",
+          "In Word, write your letter and leave placeholders where personalized info goes.",
+          "Go to Mailings > Start Mail Merge > Letters.",
+          "Go to Mailings > Select Recipients > Use an Existing List, and pick your Excel file.",
+          "Place your cursor where a name should go, then Mailings > Insert Merge Field > Name (repeat for other fields).",
+          "Click Finish & Merge > Edit Individual Documents to generate all 3 letters."
+        ],
+        diagram: `<svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="20" width="160" height="60" rx="10" fill="#ffffff" stroke="#2b5cad" stroke-width="2" filter="url(#soft-shadow)"/><text x="90.0" y="50.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11.5" font-weight="600" fill="#1c1d1f">Word template</text>
+          <text x="90" y="95" text-anchor="middle" font-family="Inter" font-size="10" fill="#1c1d1f" fill-opacity="0.5" font-weight="400">"Dear «Name»..."</text>
+          <rect x="10" y="115" width="160" height="60" rx="10" fill="#ffffff" stroke="#1f7a4d" stroke-width="2" filter="url(#soft-shadow)"/><text x="90.0" y="145.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11.5" font-weight="600" fill="#1c1d1f">Excel data list</text>
+          <text x="90" y="190" text-anchor="middle" font-family="Inter" font-size="10" fill="#1c1d1f" fill-opacity="0.5" font-weight="400">Name, Address...</text>
+          <line x1="175" y1="50" x2="245" y2="90" stroke="#2b5cad" stroke-width="2" marker-end="url(#arrow-blue)"/>
+          <line x1="175" y1="145" x2="245" y2="100" stroke="#1f7a4d" stroke-width="2" marker-end="url(#arrow-green)"/>
+          <rect x="250" y="68" width="95" height="55" rx="10" fill="#1c1d1f" stroke="#1c1d1f" stroke-width="2" filter="url(#soft-shadow)"/><text x="297.5" y="95.5" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="12" font-weight="600" fill="#ffffff">MERGE</text>
+          <line x1="350" y1="95" x2="405" y2="95" stroke="#1c1d1f" stroke-width="2" marker-end="url(#arrow-ink)"/>
+          <rect x="410" y="20" width="145" height="36" rx="6" fill="#ffffff" stroke="#1c1d1f" stroke-width="2" filter="url(#soft-shadow)"/>
+          <text x="482" y="42" text-anchor="middle" font-family="Inter" font-size="10.5" fill="#1c1d1f" fill-opacity="0.6" font-weight="400">Letter · Row 1</text>
+          <rect x="410" y="62" width="145" height="36" rx="6" fill="#ffffff" stroke="#1c1d1f" stroke-width="2" filter="url(#soft-shadow)"/>
+          <text x="482" y="84" text-anchor="middle" font-family="Inter" font-size="10.5" fill="#1c1d1f" fill-opacity="0.6" font-weight="400">Letter · Row 2</text>
+          <rect x="410" y="104" width="145" height="36" rx="6" fill="#ffffff" stroke="#1c1d1f" stroke-width="2" filter="url(#soft-shadow)"/>
+          <text x="482" y="126" text-anchor="middle" font-family="Inter" font-size="10.5" fill="#1c1d1f" fill-opacity="0.6" font-weight="400">Letter · Row 3</text>
+        </svg>`,
+        diagramCaption: "One template + one data list = a personalized document generated for every row.",
+      }
+    ]
+  },
+  {
+    id: "powerpoint",
+    app: "powerpoint",
+    color: "orange-doc",
+    tag: "Presentations",
+    title: "PowerPoint",
+    level: "Beginner → Power User",
+    blurb: "Slide design, transitions, charts, and presentations that don't look like default templates.",
+    modules: [
+      {
+        id: "pp-m1",
+        title: "Slide basics & layout",
+        sub: "Working with layouts instead of fighting them",
+        explain: `Every slide is built on a Layout (Title Slide, Title and Content, Two Content, etc.) which defines placeholder positions for text and images. Fighting against layouts — manually repositioning every text box — is why beginner presentations look inconsistent from slide to slide. Understanding the Slide Master (a single template that controls every slide's base design) is what lets you change fonts or colors across an entire deck in one edit instead of fixing each slide individually.`,
+        points: [
+          "Use View > Slide Master to edit the underlying template once — every slide using that layout updates automatically.",
+          "Stick to 1–2 layouts for most of your deck; constantly switching layouts is what makes a presentation feel unstructured.",
+          "The Outline view (View > Outline) lets you write and reorganize all your slide text as a simple bulleted list before worrying about design."
+        ],
+        resources: [
+          { title: "PowerPoint for Windows training", source: "Microsoft Support — official Office Training Center", url: "https://support.microsoft.com/en-us/powerpoint/", type: "path" },
+          { title: "Use Slide Master view to customize a presentation", source: "Microsoft Support hub — search this title", url: "https://support.microsoft.com/en-us/powerpoint/", type: "doc" }
+        ],
+        task: "Build a 5-slide deck on any topic using only 2 layouts, then edit the Slide Master once to change the base font across all 5 slides at once.",
+        steps: [
+          "Create a new presentation and add 5 slides (Home > New Slide).",
+          "For each slide, pick either the \"Title and Content\" or \"Two Content\" layout consistently.",
+          "Go to View > Slide Master.",
+          "Select the top (largest) slide in the master thumbnails and change its font.",
+          "Exit Slide Master view and confirm all 5 slides updated to the new font."
+        ],
+        diagram: `<svg viewBox="0 0 480 190" xmlns="http://www.w3.org/2000/svg">
+          <rect x="170" y="15" width="140" height="44" rx="10" fill="#b5651d" stroke="#b5651d" stroke-width="2" filter="url(#soft-shadow)"/><text x="240.0" y="37.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="12" font-weight="600" fill="#ffffff">Slide Master</text>
+          <line x1="210" y1="59" x2="110" y2="95" stroke="#b5651d" stroke-width="2" marker-end="url(#arrow-orange)"/>
+          <line x1="270" y1="59" x2="370" y2="95" stroke="#b5651d" stroke-width="2" marker-end="url(#arrow-orange)"/>
+          <rect x="50" y="100" width="120" height="36" rx="10" fill="#ffffff" stroke="#b5651d" stroke-width="2" filter="url(#soft-shadow)"/><text x="110.0" y="118.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#1c1d1f">Layout A</text>
+          <rect x="310" y="100" width="120" height="36" rx="10" fill="#ffffff" stroke="#b5651d" stroke-width="2" filter="url(#soft-shadow)"/><text x="370.0" y="118.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#1c1d1f">Layout B</text>
+          <line x1="90" y1="136" x2="75" y2="158" stroke="#b5651d" stroke-width="2" marker-end="url(#arrow-orange)"/>
+          <line x1="110" y1="136" x2="125" y2="158" stroke="#b5651d" stroke-width="2" marker-end="url(#arrow-orange)"/>
+          <text x="75" y="175" text-anchor="middle" font-family="Inter" font-size="9.5" fill="#1c1d1f" fill-opacity="0.5" font-weight="400">slides</text>
+          <text x="125" y="175" text-anchor="middle" font-family="Inter" font-size="9.5" fill="#1c1d1f" fill-opacity="0.5" font-weight="400">slides</text>
+        </svg>`,
+        diagramCaption: "Edit the Master once — every slide built on its layouts updates automatically.",
+      },
+      {
+        id: "pp-m2",
+        title: "Visual design that doesn't look like a template",
+        sub: "Escaping the default look",
+        explain: `The most common tell of an amateur deck is unedited default styling — stock theme colors, default bullet lists, clip-art-style icons. Professional-looking decks generally use restrained color palettes (2–3 colors max), consistent spacing, and images/icons instead of walls of bullet text. The Design Ideas panel (Design tab) uses Microsoft's own AI to suggest layout improvements based on your content — a fast way to see better options without manual design skill.`,
+        points: [
+          "Limit text per slide — if you're reading your slide aloud word-for-word, it has too much text; slides should support you, not replace you.",
+          "Use the Design Ideas panel (Design tab, requires an internet connection) for instant layout suggestions on image-heavy or list-heavy slides.",
+          "Consistent alignment (everything on an invisible grid) reads as more professional than perfectly matched colors — misalignment is more noticeable than most people think."
+        ],
+        resources: [
+          { title: "Get design ideas for your PowerPoint presentation", source: "Microsoft Support hub — search this title", url: "https://support.microsoft.com/en-us/powerpoint/", type: "doc" }
+        ],
+        task: "Take a text-heavy slide (or make one) and redesign it: cut the text by half, and apply consistent alignment and a 2–3 color palette.",
+        steps: [
+          "Pick or write a slide with a full paragraph or long bullet list.",
+          "Cut the text down to short phrases only — remove full sentences.",
+          "Select all text boxes and align them to a consistent left or center edge.",
+          "Pick 2–3 colors total (e.g. one dark text color, one accent) and apply them consistently.",
+          "Open Design > Design Ideas to see if PowerPoint suggests a cleaner layout."
+        ],
+        diagram: `<svg viewBox="0 0 540 190" xmlns="http://www.w3.org/2000/svg">
+          <rect x="15" y="15" width="230" height="155" rx="6" fill="#ffffff" stroke="#1c1d1f" stroke-width="2" filter="url(#soft-shadow)"/>
+          <text x="130" y="35" text-anchor="middle" font-family="IBM Plex Mono" font-size="10.5" fill="#1c1d1f" fill-opacity="0.5" font-weight="600">before</text>
+          <line x1="35" y1="52" x2="225" y2="52" stroke="#1c1d1f" stroke-opacity="0.22" stroke-width="4"/>
+          <line x1="35" y1="67" x2="225" y2="67" stroke="#1c1d1f" stroke-opacity="0.22" stroke-width="4"/>
+          <line x1="35" y1="82" x2="225" y2="82" stroke="#1c1d1f" stroke-opacity="0.22" stroke-width="4"/>
+          <line x1="35" y1="97" x2="225" y2="97" stroke="#1c1d1f" stroke-opacity="0.22" stroke-width="4"/>
+          <line x1="35" y1="112" x2="225" y2="112" stroke="#1c1d1f" stroke-opacity="0.22" stroke-width="4"/>
+          <line x1="35" y1="127" x2="225" y2="127" stroke="#1c1d1f" stroke-opacity="0.22" stroke-width="4"/>
+          <line x1="35" y1="142" x2="225" y2="142" stroke="#1c1d1f" stroke-opacity="0.22" stroke-width="4"/>
+          <line x1="255" y1="92" x2="295" y2="92" stroke="#b5651d" stroke-width="2" marker-end="url(#arrow-orange)"/>
+          <rect x="300" y="15" width="225" height="155" rx="6" fill="#ffffff" stroke="#b5651d" stroke-width="2" filter="url(#soft-shadow)"/>
+          <text x="412" y="35" text-anchor="middle" font-family="IBM Plex Mono" font-size="10.5" fill="#b5651d" fill-opacity="1" font-weight="600">after</text>
+          <rect x="320" y="55" width="80" height="80" fill="#b5651d" fill-opacity="0.15"/>
+          <line x1="415" y1="65" x2="500" y2="65" stroke="#1c1d1f" stroke-width="4"/>
+          <line x1="415" y1="88" x2="480" y2="88" stroke="#1c1d1f" stroke-opacity="0.55" stroke-width="3"/>
+          <line x1="415" y1="108" x2="465" y2="108" stroke="#1c1d1f" stroke-opacity="0.55" stroke-width="3"/>
+        </svg>`,
+        diagramCaption: "Less text, one focal image, consistent alignment — same content, far more readable.",
+      },
+      {
+        id: "pp-m3",
+        title: "Transitions, animations & charts",
+        sub: "Motion that supports the message, not distracts from it",
+        explain: `Transitions control movement between slides; animations control movement of elements within a slide. Used sparingly, they direct attention (e.g. revealing bullet points one at a time so the audience isn't reading ahead). Overused, they're the single biggest thing that makes a presentation feel unprofessional. Charts inserted directly in PowerPoint (Insert > Chart) stay editable and can link to an Excel data source, unlike a pasted image of a chart.`,
+        points: [
+          "One transition style used consistently across the whole deck reads as far more professional than a different flashy transition on every slide.",
+          "Use 'Appear' or 'Fade' animations for revealing bullet points one at a time — avoid spinning/bouncing entrance effects for business content.",
+          "Insert charts natively (Insert > Chart) rather than pasting a screenshot from Excel — native charts stay crisp at any size and can be edited directly."
+        ],
+        resources: [
+          { title: "Add, change, or delete a transition", source: "Microsoft Support hub — search this title", url: "https://support.microsoft.com/en-us/powerpoint/", type: "doc" },
+          { title: "Insert a chart from an Excel spreadsheet into PowerPoint", source: "Microsoft Support hub — search this title", url: "https://support.microsoft.com/en-us/powerpoint/", type: "doc" }
+        ],
+        task: "Add one consistent transition across a 5-slide deck, animate one bullet list to reveal one point at a time, and insert one native chart.",
+        steps: [
+          "Select all 5 slides in the thumbnail pane (Ctrl/Cmd+A).",
+          "Go to Transitions tab and click one transition style (e.g. Fade) to apply it to all.",
+          "On one slide with a bullet list, select the text box.",
+          "Go to Animations > Appear (or Fade) and set the effect to trigger \"On Click\" per paragraph.",
+          "Go to Insert > Chart, pick a simple chart type, and edit the sample data to match your topic."
+        ],
+        diagram: `<svg viewBox="0 0 560 150" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="42" width="150" height="56" rx="6" fill="#ffffff" stroke="#b5651d" stroke-width="2" filter="url(#soft-shadow)"/>
+          <circle cx="35" cy="70" r="13" fill="#b5651d"/>
+          <text x="35" y="74" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#ffffff" fill-opacity="1" font-weight="700">1</text>
+          <text x="105" y="74" text-anchor="middle" font-family="Inter" font-size="11" fill="#1c1d1f" fill-opacity="0.75" font-weight="400">First bullet</text>
+          <line x1="165" y1="70" x2="205" y2="70" stroke="#b5651d" stroke-width="2" marker-end="url(#arrow-orange)"/>
+          <rect x="210" y="42" width="150" height="56" rx="6" fill="#ffffff" stroke="#b5651d" stroke-width="2" filter="url(#soft-shadow)"/>
+          <circle cx="235" cy="70" r="13" fill="#b5651d"/>
+          <text x="235" y="74" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#ffffff" fill-opacity="1" font-weight="700">2</text>
+          <text x="305" y="74" text-anchor="middle" font-family="Inter" font-size="11" fill="#1c1d1f" fill-opacity="0.75" font-weight="400">Second bullet</text>
+          <line x1="365" y1="70" x2="405" y2="70" stroke="#b5651d" stroke-width="2" marker-end="url(#arrow-orange)"/>
+          <rect x="410" y="42" width="140" height="56" rx="6" fill="#ffffff" stroke="#b5651d" stroke-width="2" filter="url(#soft-shadow)"/>
+          <circle cx="435" cy="70" r="13" fill="#b5651d"/>
+          <text x="435" y="74" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#ffffff" fill-opacity="1" font-weight="700">3</text>
+          <text x="495" y="74" text-anchor="middle" font-family="Inter" font-size="11" fill="#1c1d1f" fill-opacity="0.75" font-weight="400">Third</text>
+        </svg>`,
+        diagramCaption: "Each animated bullet appears on its own click, in the order you set.",
+      },
+      {
+        id: "pp-m4",
+        title: "Delivering & exporting",
+        sub: "Presenter view, PDF export, and practical delivery",
+        explain: `Presenter View shows you speaker notes, a timer, and a preview of the next slide on your screen — while the audience only sees the clean slide. This is the standard professional setup for live presentations and is worth practicing before you actually need it live. Exporting to PDF or video are the two most common ways to share a deck with someone who won't open it in PowerPoint directly.`,
+        points: [
+          "Slide Show > Presenter View — set this up and rehearse with it before any real presentation, the layout takes a run-through to get comfortable with.",
+          "Speaker notes (View > Notes) are visible only to you in Presenter View — use them as prompts rather than in trying to memorize a script.",
+          "File > Export lets you save as PDF (for sharing/printing) or as a video (for async/recorded sharing) directly, no extra software needed."
+        ],
+        resources: [
+          { title: "See your speaker notes as you deliver your slide show", source: "Microsoft Support hub — search this title", url: "https://support.microsoft.com/en-us/powerpoint/", type: "doc" }
+        ],
+        task: "Add speaker notes to a 5-slide deck, run through it once in Presenter View, then export it as a PDF.",
+        steps: [
+          "Go to View > Notes and type a few speaking prompts under each slide.",
+          "Go to Slide Show > Presenter View (or check the box under Slide Show settings).",
+          "Start the slideshow and practice clicking through while glancing at your notes.",
+          "Exit the slideshow, then go to File > Export > Create PDF/XPS.",
+          "Open the exported PDF to confirm slides look correct."
+        ],
+        diagram: `<svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="15" width="270" height="170" rx="6" fill="#ffffff" stroke="#b5651d" stroke-width="2" filter="url(#soft-shadow)"/>
+          <text x="145" y="37" text-anchor="middle" font-family="IBM Plex Mono" font-size="10.5" fill="#b5651d" fill-opacity="1" font-weight="600">your screen — presenter</text>
+          <rect x="28" y="48" width="150" height="80" rx="6" fill="#b5651d" fill-opacity="0.08" stroke="#b5651d" stroke-width="2" filter="url(#soft-shadow)"/>
+          <text x="103" y="92" text-anchor="middle" font-family="Inter" font-size="10" fill="#1c1d1f" fill-opacity="0.5" font-weight="400">current slide</text>
+          <rect x="188" y="48" width="72" height="36" rx="6" fill="#ffffff" stroke="#1c1d1f" stroke-width="2" filter="url(#soft-shadow)"/>
+          <text x="224" y="68" text-anchor="middle" font-family="Inter" font-size="9" fill="#1c1d1f" fill-opacity="0.5" font-weight="400">next slide</text>
+          <rect x="188" y="90" width="72" height="36" rx="6" fill="#ffffff" stroke="#1c1d1f" stroke-width="2" filter="url(#soft-shadow)"/>
+          <text x="224" y="110" text-anchor="middle" font-family="Inter" font-size="9" fill="#1c1d1f" fill-opacity="0.5" font-weight="400">timer</text>
+          <line x1="28" y1="140" x2="258" y2="140" stroke="#1c1d1f" stroke-opacity="0.2" stroke-width="3"/>
+          <line x1="28" y1="152" x2="220" y2="152" stroke="#1c1d1f" stroke-opacity="0.2" stroke-width="3"/>
+          <text x="143" y="172" text-anchor="middle" font-family="Inter" font-size="9.5" fill="#1c1d1f" fill-opacity="0.5" font-weight="400">speaker notes</text>
+          <rect x="310" y="55" width="235" height="90" rx="6" fill="#ffffff" stroke="#1c1d1f" stroke-width="2" filter="url(#soft-shadow)"/>
+          <text x="427" y="35" text-anchor="middle" font-family="IBM Plex Mono" font-size="10.5" fill="#1c1d1f" fill-opacity="0.55" font-weight="600">audience screen</text>
+          <text x="427" y="104" text-anchor="middle" font-family="Inter" font-size="11" fill="#1c1d1f" fill-opacity="0.5" font-weight="400">clean slide only</text>
+        </svg>`,
+        diagramCaption: "Presenter View shows you extra tools; the audience only ever sees the clean slide.",
+      }
+    ]
+  },
+  {
+    id: "access",
+    app: "access",
+    color: "purple-doc",
+    tag: "Databases",
+    title: "Access",
+    level: "Beginner → Intermediate",
+    blurb: "Tables, relationships, queries, and forms — structured data beyond spreadsheets.",
+    modules: [
+      {
+        id: "ac-m1",
+        title: "Databases vs. spreadsheets",
+        sub: "Why Access exists when Excel already does tables",
+        explain: `A spreadsheet works fine for one flat list, but breaks down once you have related data — customers, orders, and products all linked together — because Excel has no clean way to prevent duplicate or inconsistent entries across sheets. Access is a relational database: it stores data in separate linked Tables (Customers, Orders, Products) that reference each other by ID, avoiding the retyped, inconsistent data that spreadsheets accumulate over time.`,
+        points: [
+          "Use Access when data is naturally relational — customers who place multiple orders, students enrolled in multiple classes — not for simple one-off lists (Excel is faster for those).",
+          "Each Table should represent exactly one type of thing (Customers, Orders) — mixing unrelated data in one table is the most common beginner database design mistake.",
+          "Every table needs a Primary Key — a unique identifier column (often an auto-incrementing ID) so rows can be reliably referenced from other tables."
+        ],
+        resources: [
+          { title: "Access for Windows training", source: "Microsoft Support — official Office Training Center", url: "https://support.microsoft.com/en-us/access/", type: "path" },
+          { title: "Database design basics", source: "Microsoft Support hub — search this title", url: "https://support.microsoft.com/en-us/access/", type: "doc" }
+        ],
+        task: "On paper or in a doc, sketch out a simple database design for a small business (e.g. a tutoring service): what tables would you need, and what columns would each have?",
+        steps: [
+          "List the distinct \"things\" your business tracks (e.g. Students, Sessions, Tutors).",
+          "For each thing, write it as a table name.",
+          "Under each table name, list the columns it needs (e.g. Students: Name, Email, Phone).",
+          "Mark which column in each table would be the unique Primary Key.",
+          "Draw an arrow between any two tables that reference each other (e.g. Sessions references Students)."
+        ],
+        diagram: `<svg viewBox="0 0 600 190" xmlns="http://www.w3.org/2000/svg">
+          <text x="130" y="20" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#1c1d1f" fill-opacity="0.55" font-weight="600">one flat spreadsheet</text>
+          <rect x="20" y="35" width="220" height="120" rx="6" fill="#ffffff" stroke="#1c1d1f" stroke-width="2" filter="url(#soft-shadow)"/>
+          <line x1="20" y1="65" x2="240" y2="65" stroke="#1c1d1f" stroke-opacity="0.12"/>
+          <line x1="20" y1="95" x2="240" y2="95" stroke="#1c1d1f" stroke-opacity="0.12"/>
+          <line x1="20" y1="125" x2="240" y2="125" stroke="#1c1d1f" stroke-opacity="0.12"/>
+          <text x="130" y="150" text-anchor="middle" font-family="Inter" font-size="10" fill="#1c1d1f" fill-opacity="0.45" font-weight="400">customer + order + product</text>
+          <text x="130" y="163" text-anchor="middle" font-family="Inter" font-size="10" fill="#1c1d1f" fill-opacity="0.45" font-weight="400">repeated on every row</text>
+          <text x="440" y="20" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#6a3fa0" fill-opacity="1" font-weight="600">relational database</text>
+          <rect x="300" y="40" width="130" height="50" rx="10" fill="#ffffff" stroke="#6a3fa0" stroke-width="2" filter="url(#soft-shadow)"/><text x="365.0" y="65.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#1c1d1f">Customers</text>
+          <rect x="460" y="40" width="130" height="50" rx="10" fill="#ffffff" stroke="#6a3fa0" stroke-width="2" filter="url(#soft-shadow)"/><text x="525.0" y="65.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#1c1d1f">Orders</text>
+          <rect x="380" y="120" width="130" height="50" rx="10" fill="#ffffff" stroke="#6a3fa0" stroke-width="2" filter="url(#soft-shadow)"/><text x="445.0" y="145.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#1c1d1f">Products</text>
+          <line x1="430" y1="65" x2="460" y2="65" stroke="#6a3fa0" stroke-width="2" marker-end="url(#arrow-purple)"/>
+          <line x1="495" y1="90" x2="450" y2="120" stroke="#6a3fa0" stroke-width="2" marker-end="url(#arrow-purple)"/>
+        </svg>`,
+        diagramCaption: "A database splits data into linked tables instead of one repetitive sheet.",
+      },
+      {
+        id: "ac-m2",
+        title: "Building tables & relationships",
+        sub: "Connecting your data properly",
+        explain: `A relationship links two tables through a shared field — typically a Primary Key in one table matched to a Foreign Key in another (e.g. Orders.CustomerID matches Customers.CustomerID). This is what lets Access pull a customer's name automatically when you're only working in the Orders table, instead of retyping it. Access's Relationships window lets you see and manage these connections visually.`,
+        points: [
+          "Set field data types carefully when building a table (Text, Number, Date, Currency) — this is what enables correct sorting, filtering, and validation later.",
+          "Database > Relationships opens a visual map where you drag a field from one table to a matching field in another to create the link.",
+          "Enforcing 'Referential Integrity' (a checkbox when creating a relationship) prevents orphaned records — like an order referencing a customer that doesn't exist."
+        ],
+        resources: [
+          { title: "Create, edit or delete a relationship", source: "Microsoft Support hub — search this title", url: "https://support.microsoft.com/en-us/access/", type: "doc" },
+          { title: "Introduction to data types and field properties", source: "Microsoft Support hub — search this title", url: "https://support.microsoft.com/en-us/access/", type: "doc" }
+        ],
+        task: "Build 2 related tables in Access (e.g. Customers and Orders) and link them with a relationship using a shared ID field.",
+        steps: [
+          "Open Access, create a new blank database, and go to Create > Table.",
+          "Build a Customers table with a CustomerID (AutoNumber, Primary Key) and Name field.",
+          "Build a second Orders table with an OrderID (Primary Key) and a CustomerID field (Number type).",
+          "Go to Database Tools > Relationships, and drag both tables into the window.",
+          "Drag CustomerID from Customers onto CustomerID in Orders, check Enforce Referential Integrity, and click Create."
+        ],
+        diagram: `<svg viewBox="0 0 480 160" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="20" width="200" height="110" rx="6" fill="#ffffff" stroke="#6a3fa0" stroke-width="2" filter="url(#soft-shadow)"/>
+          <rect x="20" y="20" width="200" height="30" rx="10" fill="#6a3fa0"/>
+          <text x="120" y="40" text-anchor="middle" font-family="IBM Plex Mono" font-size="11.5" fill="#ffffff" fill-opacity="1" font-weight="600">Customers</text>
+          <text x="35" y="72" text-anchor="start" font-family="IBM Plex Mono" font-size="10.5" fill="#1c1d1f" fill-opacity="1" font-weight="600">CustomerID (PK)</text>
+          <text x="35" y="92" text-anchor="start" font-family="Inter" font-size="10.5" fill="#1c1d1f" fill-opacity="0.55" font-weight="400">Name</text>
+          <text x="35" y="112" text-anchor="start" font-family="Inter" font-size="10.5" fill="#1c1d1f" fill-opacity="0.55" font-weight="400">Email</text>
+          <rect x="280" y="20" width="200" height="110" rx="6" fill="#ffffff" stroke="#6a3fa0" stroke-width="2" filter="url(#soft-shadow)"/>
+          <rect x="280" y="20" width="200" height="30" rx="10" fill="#6a3fa0"/>
+          <text x="380" y="40" text-anchor="middle" font-family="IBM Plex Mono" font-size="11.5" fill="#ffffff" fill-opacity="1" font-weight="600">Orders</text>
+          <text x="295" y="72" text-anchor="start" font-family="IBM Plex Mono" font-size="10.5" fill="#1c1d1f" fill-opacity="1" font-weight="600">OrderID (PK)</text>
+          <text x="295" y="92" text-anchor="start" font-family="IBM Plex Mono" font-size="10.5" fill="#b5651d" fill-opacity="1" font-weight="600">CustomerID (FK)</text>
+          <text x="295" y="112" text-anchor="start" font-family="Inter" font-size="10.5" fill="#1c1d1f" fill-opacity="0.55" font-weight="400">Amount</text>
+          <line x1="220" y1="72" x2="295" y2="92" stroke="#6a3fa0" stroke-width="2" marker-end="url(#arrow-purple)"/>
+        </svg>`,
+        diagramCaption: "A Foreign Key (FK) in one table points to the Primary Key (PK) of another — that link is the relationship.",
+        diagram2: `<svg viewBox="0 0 420 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="35" width="140" height="50" rx="10" fill="#ffffff" stroke="#6a3fa0" stroke-width="2" filter="url(#soft-shadow)"/><text x="80.0" y="60.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11.5" font-weight="600" fill="#1c1d1f">Customers</text>
+          <text x="163" y="58" text-anchor="middle" font-family="IBM Plex Mono" font-size="15" fill="#6a3fa0" fill-opacity="1" font-weight="700">1</text>
+          <line x1="150" y1="60" x2="270" y2="60" stroke="#6a3fa0" stroke-width="2"/>
+          <text x="255" y="58" text-anchor="middle" font-family="IBM Plex Mono" font-size="17" fill="#6a3fa0" fill-opacity="1" font-weight="700">∞</text>
+          <rect x="270" y="35" width="140" height="50" rx="10" fill="#ffffff" stroke="#6a3fa0" stroke-width="2" filter="url(#soft-shadow)"/><text x="340.0" y="60.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11.5" font-weight="600" fill="#1c1d1f">Orders</text>
+        </svg>`,
+        diagram2Caption: "One-to-many: one customer can have many orders, enforced by the relationship.",
+      },
+      {
+        id: "ac-m3",
+        title: "Queries",
+        sub: "Asking your database questions",
+        explain: `A query retrieves and filters data from one or more tables based on criteria you set — the database equivalent of Excel's filtering, but far more powerful because it can pull matched data across multiple related tables at once. The Query Design view lets you build these visually (choosing tables, fields, and conditions) without writing raw SQL, though Access does generate SQL behind the scenes if you ever want to see or edit it directly.`,
+        points: [
+          "Query Design view lets you drag fields from multiple tables into one result — e.g. pulling customer names alongside their order totals in a single view.",
+          "Set criteria under a field to filter results, similar to Excel filtering but evaluated at the database level across potentially thousands of records.",
+          "Save queries so you can re-run the same question anytime new data is added, without rebuilding it."
+        ],
+        resources: [
+          { title: "Create a simple select query", source: "Microsoft Support hub — search this title", url: "https://support.microsoft.com/en-us/access/", type: "doc" }
+        ],
+        task: "Using your related tables from the previous module, build a query that answers one specific question (e.g. 'which customers ordered more than $50 total').",
+        steps: [
+          "Go to Create > Query Design.",
+          "Add both your Customers and Orders tables to the query.",
+          "Drag the fields you want to see (e.g. Name, OrderAmount) into the query grid.",
+          "Under the OrderAmount column's Criteria row, type >50.",
+          "Click Run to see only the matching rows."
+        ],
+        diagram: `<svg viewBox="0 0 580 150" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="20" width="130" height="40" rx="10" fill="#ffffff" stroke="#6a3fa0" stroke-width="2" filter="url(#soft-shadow)"/><text x="75.0" y="40.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="10.5" font-weight="600" fill="#1c1d1f">Customers</text>
+          <rect x="10" y="90" width="130" height="40" rx="10" fill="#ffffff" stroke="#6a3fa0" stroke-width="2" filter="url(#soft-shadow)"/><text x="75.0" y="110.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="10.5" font-weight="600" fill="#1c1d1f">Orders</text>
+          <line x1="140" y1="40" x2="205" y2="60" stroke="#6a3fa0" stroke-width="2" marker-end="url(#arrow-purple)"/>
+          <line x1="140" y1="110" x2="205" y2="80" stroke="#6a3fa0" stroke-width="2" marker-end="url(#arrow-purple)"/>
+          <rect x="210" y="40" width="140" height="60" rx="6" fill="#6a3fa0" fill-opacity="0.06" stroke="#6a3fa0" stroke-width="2" filter="url(#soft-shadow)"/>
+          <text x="280" y="64" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#1c1d1f" fill-opacity="1" font-weight="600">Query +</text>
+          <text x="280" y="82" text-anchor="middle" font-family="Inter" font-size="10" fill="#1c1d1f" fill-opacity="0.5" font-weight="400">criteria</text>
+          <line x1="350" y1="70" x2="405" y2="70" stroke="#6a3fa0" stroke-width="2" marker-end="url(#arrow-purple)"/>
+          <rect x="410" y="45" width="160" height="50" rx="6" fill="#ffffff" stroke="#1c1d1f" stroke-width="2" filter="url(#soft-shadow)"/>
+          <text x="490" y="74" text-anchor="middle" font-family="Inter" font-size="10.5" fill="#1c1d1f" fill-opacity="0.55" font-weight="400">matching result rows</text>
+        </svg>`,
+        diagramCaption: "A query pulls matched fields from multiple tables at once, filtered by your criteria.",
+      },
+      {
+        id: "ac-m4",
+        title: "Forms & reports",
+        sub: "A usable interface on top of your data",
+        explain: `Forms give a friendlier, controlled interface for entering and viewing data — instead of someone editing raw tables directly (risking broken relationships or bad data types), they use a form with labeled fields, dropdowns, and buttons. Reports format query or table data for printing or presentation — think invoices, summaries, or mailing labels, generated automatically from live data instead of manually formatted each time.`,
+        points: [
+          "Create > Form Wizard is the fastest way to build a usable data-entry form tied to a table, with control over which fields appear.",
+          "Reports pull from queries, so build the query first (to get exactly the data and filtering you want), then base the report on it.",
+          "Use Form and Report Design view to adjust layout, add a logo, or clean up field labels once the basic version works."
+        ],
+        resources: [
+          { title: "Create a simple form", source: "Microsoft Support hub — search this title", url: "https://support.microsoft.com/en-us/access/", type: "doc" },
+          { title: "Introduction to reports in Access", source: "Microsoft Support hub — search this title", url: "https://support.microsoft.com/en-us/access/", type: "doc" }
+        ],
+        task: "Build a data-entry Form for one of your tables, and a Report based on your query from the previous module.",
+        steps: [
+          "Select your Customers table in the left panel.",
+          "Go to Create > Form Wizard and follow the prompts to choose fields and layout.",
+          "Finish the wizard and test entering a new record through the form.",
+          "Select your query from the previous module in the left panel.",
+          "Go to Create > Report, then adjust field widths and add a title in Design view."
+        ],
+        diagram: `<svg viewBox="0 0 520 160" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="20" width="130" height="40" rx="10" fill="#ffffff" stroke="#6a3fa0" stroke-width="2" filter="url(#soft-shadow)"/><text x="75.0" y="40.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#1c1d1f">Table</text>
+          <line x1="140" y1="40" x2="200" y2="40" stroke="#6a3fa0" stroke-width="2" marker-end="url(#arrow-purple)"/>
+          <rect x="205" y="15" width="150" height="50" rx="6" fill="#6a3fa0" fill-opacity="0.06" stroke="#6a3fa0" stroke-width="2" filter="url(#soft-shadow)"/>
+          <text x="280" y="40" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="#1c1d1f" fill-opacity="1" font-weight="600">Form</text>
+          <text x="280" y="80" text-anchor="middle" font-family="Inter" font-size="10" fill="#1c1d1f" fill-opacity="0.5" font-weight="400">data entry / viewing</text>
+          <rect x="10" y="100" width="130" height="40" rx="10" fill="#ffffff" stroke="#6a3fa0" stroke-width="2" filter="url(#soft-shadow)"/><text x="75.0" y="120.0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#1c1d1f">Query</text>
+          <line x1="140" y1="120" x2="200" y2="120" stroke="#6a3fa0" stroke-width="2" marker-end="url(#arrow-purple)"/>
+          <rect x="205" y="95" width="150" height="50" rx="6" fill="#6a3fa0" fill-opacity="0.06" stroke="#6a3fa0" stroke-width="2" filter="url(#soft-shadow)"/>
+          <text x="280" y="120" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="#1c1d1f" fill-opacity="1" font-weight="600">Report</text>
+          <text x="280" y="155" text-anchor="middle" font-family="Inter" font-size="10" fill="#1c1d1f" fill-opacity="0.5" font-weight="400">printing / presenting</text>
+        </svg>`,
+        diagramCaption: "Forms give a controlled way in; Reports give a formatted way out.",
+      }
+    ]
+  }
+];
+
+const SHORTCUTS = [
+  { app: "Excel", color: "green", items: [
+    ["Ctrl / Cmd + T","Convert range to Table"],
+    ["Ctrl / Cmd + Shift + L","Toggle filters"],
+    ["Alt / Option + =","AutoSum"],
+    ["Ctrl / Cmd + Arrow key","Jump to edge of data"],
+    ["F4","Toggle absolute reference ($)"],
+  ]},
+  { app: "Word", color: "blue", items: [
+    ["Ctrl / Cmd + Alt/Option + 1/2/3","Apply Heading 1/2/3"],
+    ["Ctrl / Cmd + Enter","Insert page break"],
+    ["Ctrl / Cmd + Shift + C / V","Copy / paste formatting"],
+    ["Ctrl / Cmd + K","Insert hyperlink"],
+    ["F12","Save As"],
+  ]},
+  { app: "PowerPoint", color: "orange-doc", items: [
+    ["Ctrl / Cmd + M","New slide"],
+    ["Ctrl / Cmd + D","Duplicate slide/object"],
+    ["Shift + F5","Start slideshow from current slide"],
+    ["Ctrl / Cmd + G","Group selected objects"],
+    ["Ctrl / Cmd + Shift + >","Increase font size"],
+  ]},
+  { app: "Access", color: "purple-doc", items: [
+    ["Ctrl / Cmd + '","Copy value from field above"],
+    ["Ctrl / Cmd + F","Find"],
+    ["Tab","Move to next field"],
+    ["Ctrl / Cmd + S","Save current object"],
+    ["Alt/Option + F11","Open VBA editor"],
+  ]}
+];
+
+/* ============================================================
+   STATE / PERSISTENCE
+   ============================================================ */
+const STORE_KEY = "officeFluent_progress_v1";
+const NOTES_KEY = "officeFluent_notes_v1";
+
+function loadProgress(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }catch(e){ return {}; } }
+function saveProgress(p){ localStorage.setItem(STORE_KEY, JSON.stringify(p)); }
+function loadNotes(){ try{ return JSON.parse(localStorage.getItem(NOTES_KEY)) || {}; }catch(e){ return {}; } }
+function saveNotes(n){ localStorage.setItem(NOTES_KEY, JSON.stringify(n)); }
+
+let progress = loadProgress();
+let notes = loadNotes();
+
+function totalModules(){ return COURSE.reduce((sum,a)=>sum+a.modules.length,0); }
+function completedModules(){ return Object.values(progress).filter(Boolean).length; }
+function appCompletedCount(app){ return app.modules.filter(m=>progress[m.id]).length; }
+
+function updateGlobalProgress(){
+  const done = completedModules();
+  const total = totalModules();
+  document.getElementById('progress-text').textContent = `${done} / ${total} lessons`;
+  document.getElementById('progress-fill').style.width = total? `${(done/total)*100}%` : '0%';
+}
+
+/* ============================================================
+   RENDER: APP CARDS
+   ============================================================ */
+const COLOR_VARS = {
+  green: "var(--green)", blue: "var(--blue)", "orange-doc": "var(--orange-doc)", "purple-doc": "var(--purple-doc)"
+};
+
+function renderAppCards(containerId){
+  const container = document.getElementById(containerId);
+  container.innerHTML = COURSE.map(a=>{
+    const done = appCompletedCount(a);
+    const total = a.modules.length;
+    const pct = total? Math.round((done/total)*100) : 0;
+    const complete = done === total;
+    const colorVar = COLOR_VARS[a.color];
+    return `
+      <div class="app-card ${a.app} ${complete?'complete':''}" onclick="openApp('${a.id}')">
+        <div class="check">✓</div>
+        <div class="app-icon">${a.title[0]}${a.title[1] ? a.title[1].toLowerCase() : ''}</div>
+        <div class="app-tag">${a.tag}</div>
+        <h3>${a.title}</h3>
+        <p>${a.blurb}</p>
+        <div class="wk-progress">
+          <div class="track"><div class="fill" style="width:${pct}%;background:${colorVar};"></div></div>
+          <div class="txt">${done}/${total}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* ============================================================
+   RENDER: APP DETAIL
+   ============================================================ */
+function iconFor(type){
+  if(type==='doc') return 'doc';
+  if(type==='vid') return 'vid';
+  if(type==='path') return 'path';
+  return 'doc';
+}
+
+function openApp(appId){
+  const app = COURSE.find(a=>a.id===appId);
+  if(!app) return;
+  const colorVar = COLOR_VARS[app.color];
+  document.getElementById('ad-tag').textContent = app.tag;
+  document.getElementById('ad-tag').style.color = colorVar;
+  document.getElementById('ad-title').textContent = app.title;
+  document.getElementById('ad-level').textContent = app.level;
+  document.getElementById('ad-module-count').textContent = `${appCompletedCount(app)}/${app.modules.length} modules complete`;
+
+  const modulesHTML = app.modules.map(m=>{
+    const done = !!progress[m.id];
+    const noteVal = notes[m.id] || '';
+    return `
+      <div class="module" id="module-${m.id}">
+        <div class="module-head" onclick="toggleModule('${m.id}')">
+          <div class="module-check" style="${done ? `background:${colorVar};border-color:${colorVar};` : ''}" onclick="event.stopPropagation(); toggleComplete('${m.id}', '${app.id}')">${done?'✓':''}</div>
+          <div class="module-head-text">
+            <h3>${m.title}</h3>
+            <div class="module-sub">${m.sub}</div>
+          </div>
+          <div class="module-toggle" id="chevron-${m.id}">▾</div>
+        </div>
+        <div class="module-body" id="body-${m.id}">
+          <h4>Explanation</h4>
+          <p>${m.explain}</p>
+          ${m.steps ? `<h4>Step-by-step</h4><ol style="margin:0 0 4px;padding-left:20px;">${m.steps.map(s=>`<li style="font-size:14.5px;line-height:1.7;color:var(--ink-dim);margin-bottom:8px;">${s}</li>`).join('')}</ol>` : ''}
+          ${m.diagram ? `<div class="diagram-box">${m.diagram}${m.diagramCaption ? `<div class="diagram-caption">${m.diagramCaption}</div>` : ''}</div>` : ''}
+          <h4>Key points</h4>
+          <ul>${m.points.map(p=>`<li>${p}</li>`).join('')}</ul>
+          ${m.diagram2 ? `<h4>Going deeper</h4><div class="diagram-box">${m.diagram2}${m.diagram2Caption ? `<div class="diagram-caption">${m.diagram2Caption}</div>` : ''}</div>` : ''}
+          <h4>Study material</h4>
+          <div class="resource-list">
+            ${m.resources.map(r=>`
+              <a class="resource" href="${r.url}" target="_blank" rel="noopener">
+                <span class="r-icon ${iconFor(r.type)}">${r.type}</span>
+                <span class="r-text">
+                  <div class="r-title">${r.title}</div>
+                  <div class="r-source">${r.source}</div>
+                </span>
+                <span class="r-arrow">↗</span>
+              </a>
+            `).join('')}
+          </div>
+          <div class="task-box">
+            <div class="task-label">Practice task</div>
+            <p style="margin:0;">${m.task}</p>
+          </div>
+          <div class="notes-area">
+            <div class="notes-label"><span>Your notes</span><span class="save-indicator" id="saved-${m.id}">Saved ✓</span></div>
+            <textarea placeholder="Jot anything here — what clicked, what didn't, questions to revisit..." oninput="handleNoteInput('${m.id}', this.value)">${noteVal}</textarea>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('ad-modules').innerHTML = modulesHTML + `
+    <div class="module-body-actions">
+      <button class="small-btn" onclick="markAllDone('${app.id}')">Mark all modules in this course done</button>
+    </div>
+  `;
+
+  goToView('app-detail');
+}
+
+function toggleModule(moduleId){
+  const body = document.getElementById(`body-${moduleId}`);
+  const chevron = document.getElementById(`chevron-${moduleId}`);
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open');
+  chevron.textContent = isOpen ? '▾' : '▴';
+}
+
+function toggleComplete(moduleId, appId){
+  progress[moduleId] = !progress[moduleId];
+  saveProgress(progress);
+  updateGlobalProgress();
+  openApp(appId);
+  setTimeout(()=>{
+    const body = document.getElementById(`body-${moduleId}`);
+    if(body){ body.classList.add('open'); document.getElementById(`chevron-${moduleId}`).textContent='▴'; }
+  }, 0);
+}
+
+function markAllDone(appId){
+  const app = COURSE.find(a=>a.id===appId);
+  app.modules.forEach(m=>{ progress[m.id] = true; });
+  saveProgress(progress);
+  updateGlobalProgress();
+  openApp(appId);
+}
+
+let noteTimers = {};
+function handleNoteInput(moduleId, value){
+  notes[moduleId] = value;
+  saveNotes(notes);
+  const indicator = document.getElementById(`saved-${moduleId}`);
+  if(indicator){
+    indicator.classList.add('show');
+    clearTimeout(noteTimers[moduleId]);
+    noteTimers[moduleId] = setTimeout(()=>{ indicator.classList.remove('show'); }, 1200);
+  }
+}
+
+/* ============================================================
+   RENDER: SHORTCUTS
+   ============================================================ */
+function renderShortcuts(){
+  const container = document.getElementById('shortcut-grid');
+  container.innerHTML = SHORTCUTS.map(s=>`
+    <div class="shortcut-card">
+      <h4 style="color:${COLOR_VARS[s.color]};">${s.app}</h4>
+      ${s.items.map(([keys,label])=>`
+        <div class="shortcut-row">
+          <span>${label}</span>
+          <span class="keys">${keys}</span>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+/* ============================================================
+   BACKUP / RESTORE
+   ============================================================ */
+function showToast(msg, isError){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.toggle('error', !!isError);
+  t.classList.add('show');
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(()=>{ t.classList.remove('show'); }, 2600);
+}
+
+function exportProgress(){
+  const backup = {
+    app: "office-fluent",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    progress: loadProgress(),
+    notes: loadNotes()
+  };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const dateStr = new Date().toISOString().slice(0,10);
+  a.href = url;
+  a.download = `office-fluent-backup-${dateStr}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('Backup downloaded ✓');
+}
+
+function triggerImport(){ document.getElementById('import-file').click(); }
+
+function importProgress(event){
+  const file = event.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    try{
+      const data = JSON.parse(e.target.result);
+      if(!data || typeof data !== 'object' || !data.progress){
+        showToast('That file doesn\'t look like a valid backup.', true);
+        return;
+      }
+      progress = data.progress || {};
+      notes = data.notes || {};
+      saveProgress(progress);
+      saveNotes(notes);
+      updateGlobalProgress();
+      renderAppCards('home-app-grid');
+      renderAppCards('app-list-grid');
+      requestAnimationFrame(initRevealObserver);
+      showToast('Progress restored ✓');
+    }catch(err){
+      showToast('Could not read that file.', true);
+    }
+    event.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+let revealObserver;
+function initRevealObserver(){
+  if(revealObserver) revealObserver.disconnect();
+  revealObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        revealObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal:not(.in), .reveal-stagger:not(.in)').forEach(el=>revealObserver.observe(el));
+}
+
+/* ============================================================
+   VIEW SWITCHING
+   ============================================================ */
+function goToView(viewName){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  const map = { home:'view-home', 'app-list':'view-app-list', 'app-detail':'view-app-detail', shortcuts:'view-shortcuts' };
+  const el = document.getElementById(map[viewName]);
+  if(el) el.classList.add('active');
+
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));
+  const tabMap = { home:0, 'app-list':1, 'app-detail':1, shortcuts:2 };
+  const btns = document.querySelectorAll('nav.tabs button');
+  if(btns[tabMap[viewName]]) btns[tabMap[viewName]].classList.add('active');
+
+  window.scrollTo({top:0, behavior:'instant'});
+  requestAnimationFrame(initRevealObserver);
+}
+
+document.querySelectorAll('nav.tabs button').forEach((btn,i)=>{
+  btn.addEventListener('click', ()=>{
+    const views = ['home','app-list','shortcuts'];
+    goToView(views[i]);
+  });
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+renderAppCards('home-app-grid');
+renderAppCards('app-list-grid');
+renderShortcuts();
+updateGlobalProgress();
+initRevealObserver();
+
+/* ============================================================
+   PWA: SERVICE WORKER REGISTRATION
+   ============================================================ */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+
+</body>
+</html>
